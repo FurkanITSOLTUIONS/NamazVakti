@@ -1,0 +1,272 @@
+<resources>
+    <!-- Uygulama -->
+    <string name="app_name">Namaz Vakitleri</string>
+    <string name="app_description">Kıble yönü ve dijital tesbih sayacı ile modern bir İslami namaz vakitleri uygulaması.</string>
+    <string name="developed_by">Geliştiren: %s</string>
+    <string name="version">Sürüm: %s</string>
+
+    <!-- Navigasyon -->
+    <string name="prayer_times">Namaz Vakitleri</string>
+    <string name="qibla">Kıble</string>
+    <string name="tasbih">Tesbih</string>
+    <string name="settings">Ayarlar</string>
+
+    <!-- Namaz Vakitleri Ekranı -->
+    <string name="loading">Yükleniyor…</string>
+    <string name="loading_prayer_times">Namaz vakitleri yükleniyor…</string>
+    <string name="daily_wisdom">Günün Özlü Sözü</string>
+    <string name="next_prayer">Sonraki Namaz</string>
+    <string name="time_remaining">Kalan Süre</string>
+    <string name="prayer_time">Namaz Vakti</string>
+    <string name="toggle_to_daily">Günlük Görünüm</string>
+    <string name="toggle_to_monthly">Aylık Görünüm</string>
+
+    <!-- Namaz İsimleri -->
+    <string name="fajr">İmsak</string>
+    <string name="sunrise">Güneş</string>
+    <string name="dhuhr">Öğle</string>
+    <string name="asr">İkindi</string>
+    <string name="maghrib">Akşam</string>
+    <string name="isha">Yatsı</string>
+
+    <!-- Aylık Görünüm -->
+    <string name="date">Tarih</string>
+    <string name="fajr_short">İmsak</string>
+    <string name="dhuhr_short">Öğle</string>
+    <string name="asr_short">İkindi</string>
+    <string name="maghrib_short">Akşam</string>
+    <string name="isha_short">Yatsı</string>
+
+    <!-- Konum -->
+    <string name="qibla_getting_location">Konum alınıyor…</string>
+    <string name="change_location_title">Konumu Değiştir</string>
+    <string name="use_gps">Cihaz Konumunu Kullan</string>
+    <string name="city_name">Şehir</string>
+    <string name="country_name">Ülke</string>
+    <string name="unknown_location">Bilinmeyen Konum</string>
+    <string name="coords_fmt">%.4f, %.4f</string>
+    <string name="please_enter_city">Lütfen bir şehir adı girin</string>
+
+    <!-- Hatalar -->
+    <string name="qibla_permission_denied">Konum izni reddedildi</string>
+    <string name="qibla_permission_denied_system">Konum izni sistem tarafından reddedildi</string>
+    <string name="error_loading_times">Namaz vakitleri yüklenirken hata oluştu</string>
+    <string name="enable_gps">Lütfen GPS\'i etkinleştirin</string>
+    <string name="unknown_error">Bilinmeyen bir hata oluştu</string>
+    <string name="retry">Tekrar Dene</string>
+
+    <!-- Kıble Ekranı -->
+    <string name="qibla_direction">Kıble Yönü</string>
+    <string name="current_direction">Mevcut Yön</string>
+    <string name="qibla_at">Kıble Yönü</string>
+    <string name="aligned_with_qibla">✓ Kıble ile Hizalı</string>
+    <string name="rotate_until_aligned">Gösterge Kuzey ile hizalanana kadar cihazınızı döndürün</string>
+    <string name="calibrating_compass">Pusula kalibre ediliyor…</string>
+    <string name="location_fmt">Konum: %1$s, %2$s</string>
+    <string name="coords_label_fmt">Koord: %1$s, %2$s</string>
+    <string name="enable_location">Konumu Etkinleştir</string>
+    <string name="refresh_location">Konumu Yenile</string>
+    <string name="no_compass_sensor">Cihazınızda pusula sensörü bulunamadı.</string>
+    <string name="perfect_alignment">Mükemmel Hizalama</string>
+
+    <!-- Tesbih Ekranı -->
+    <string name="digital_tasbih">Dijital Tesbih</string>
+    <string name="current_count">Mevcut Sayı</string>
+    <string name="target">Hedef</string>
+    <string name="cycles_completed">Tur</string>
+    <string name="tap_to_count">Saymak İçin Dokun</string>
+    <string name="reset">Sıfırla</string>
+    <string name="set_target">Hedef Belirle</string>
+    <string name="choose_target_count">Hedef sayıyı seçin:</string>
+    <string name="custom_target">Özel Hedef</string>
+    <string name="reset_count">Sayacı Sıfırla?</string>
+    <string name="reset_count_confirm">Sayacı sıfırlamak istediğinizden emin misiniz?</string>
+    <string name="reset_count_confirmation">Sayacı sıfırlamak istediğinizden emin misiniz?</string>
+    <string name="quick_presets">Hızlı Ön Ayarlar</string>
+    <string name="enter_target">Hedef girin</string>
+
+    <!-- Ayarlar Ekranı -->
+    <string name="notifications">Bildirimler</string>
+    <string name="prayer_notifications">Namaz Bildirimleri</string>
+    <string name="prayer_notifications_desc">Namaz vakitlerinden önce bildirim al</string>
+    <string name="vibration">Titreşim</string>
+    <string name="vibration_desc">Bildirim geldiğinde titret</string>
+    <string name="appearance">Görünüm</string>
+    <string name="language">Dil</string>
+    <string name="dark_mode">Karanlık Mod</string>
+    <string name="dark_mode_desc">Karanlık temayı kullan</string>
+    <string name="prayer_settings">Namaz Ayarları</string>
+    <string name="calculation_method">Hesaplama Yöntemi</string>
+    <string name="about">Hakkında</string>
+    <string name="about_app">Uygulama Hakkında</string>
+    <string name="about_app_desc">Sürüm ve bilgiler</string>
+    <string name="share_app">Uygulamayı Paylaş</string>
+    <string name="share_app_desc">Arkadaşlarınla paylaş</string>
+    <string name="select_language">Dil Seç</string>
+    <string name="system_default">Sistem Varsayılanı</string>
+    <string name="language_desc">Dil değişikliği sonrası yeniden başlatma gerekli</string>
+
+    <!-- Hesaplama Yöntemleri -->
+    <string name="calc_method">Hesaplama Yöntemi</string>
+    <string name="calc_method_desc">Tercih ettiğiniz hesaplama yöntemini seçin</string>
+    <string name="asr_school">İkindi Hesaplaması</string>
+    <string name="hanafi">Hanafi (Geç İkindi)</string>
+    <string name="shafi">Şafii (Standart)</string>
+    <string name="high_latitude">Yüksek Enlem Ayarı</string>
+    <string name="angle_based">Açı Bazlı</string>
+    <string name="middle_night">Gece Ortası</string>
+    <string name="one_seventh">Yedide Bir</string>
+
+    <!-- Bildirim Kanalı -->
+    <string name="notif_channel_name">Namaz Bildirimleri</string>
+    <string name="notif_channel_desc">Namaz vakitleriyle ilgili uyarılar</string>
+    <string name="notif_test_title">Bildirimler etkinleştirildi</string>
+    <string name="notif_test_body">Namaz vakitlerinden önce uyarı alacaksınız.</string>
+
+    <!-- Ezan Sesi Ayarları -->
+    <string name="adhan_sound">Ezan Sesi</string>
+    <string name="test_notification">Test Bildirimi</string>
+    <string name="test_notification_desc">Ezan sesini ve bildirimi test et</string>
+    <string name="select_from_device">Cihazdan seç</string>
+    <string name="default_adhan">Varsayılan Ezan</string>
+    <string name="custom_selected">Özel ses seçildi</string>
+    <string name="adhan_sound_desc">Namaz bildirimleri için ezan sesi seç</string>
+    <string name="test_sound">Sesi Test Et</string>
+    <string name="sound_default">Varsayılan</string>
+    <string name="sound_fajr">Nasip - Sabah Makamı</string>
+    <string name="sound_dhuhr">Nasip - Öğle Makamı</string>
+    <string name="sound_asr">Nasip - İkindi Makamı</string>
+    <string name="sound_maghrib">Nasip - Akşam Makamı</string>
+    <string name="sound_isha">Nasip - Yatsı Makamı</string>
+    <string name="sound_custom">Cihazdan Seçilen</string>
+    <string name="test_title_fmt">Test: %s</string>
+    <string name="test_body_fmt">%s testi yapılıyor...</string>
+
+    <!-- Calculation Method Names -->
+    <string name="method_diyanet">Diyanet (Türkiye)</string>
+    <string name="method_mwl">Dünya İslam Birliği</string>
+    <string name="method_egypt">Mısır</string>
+    <string name="method_makkah">Mekke (Ümmül Kura)</string>
+    <string name="method_karachi">Karachi</string>
+    <string name="method_tehran">Tahran</string>
+    <string name="method_unknown">Bilinmeyen</string>
+
+    <!-- Genel -->
+    <string name="save">Kaydet</string>
+    <string name="cancel">İptal</string>
+    <string name="close">Kapat</string>
+    <string name="confirm">Onayla</string>
+    <string name="change">Değiştir</string>
+    <string name="monthly_calendar">Aylık Takvim</string>
+    <string name="ask_permission">İzin İste</string>
+
+    <string name="sound_selection_fajr">Sabah Ezanı Sesi</string>
+    <string name="sound_selection_dhuhr">Öğle Ezanı Sesi</string>
+    <string name="sound_selection_asr">İkindi Ezanı Sesi</string>
+    <string name="sound_selection_maghrib">Akşam Ezanı Sesi</string>
+    <string name="sound_selection_isha">Yatsı Ezanı Sesi</string>
+    <string name="api_source">Namaz Vakti Kaynağı</string>
+    <string name="source_diyanet">Diyanet İşleri Başkanlığı (Türkiye)</string>
+    <string name="source_aladhan">Aladhan API (Dünya Geneli)</string>
+    <string name="test_dialog_title">Hangi Vakit İçin Test?</string>
+
+    <!-- Günün Sözleri -->
+    <string-array name="poems_daily">
+        <item>"Şükret; nimetler artar."</item>
+        <item>"Kalpler Allah\'ı anmakla huzur bulur."</item>
+        <item>"Sabır nurdur; zorlukları aydınlatır."</item>
+        <item>"Namaz ruhu kaygıların üstüne yükseltir."</item>
+        <item>"Allah\'a güven; O\'nun planı mükemmeldir."</item>
+        <item>"Gizlice ver; O görür ve mükâfatlandırır."</item>
+        <item>"Amelsiz ilim, yağsız kandil gibidir."</item>
+        <item>"Besmele ile başla; Elhamdülillah ile bitir."</item>
+        <item>"Yumuşak sözler şifa verir; sert olanlar yaralar."</item>
+        <item>"Dua, elinizin uzanamadığını değiştirir."</item>
+        <item>"Karakter, hareket halindeki imandır."</item>
+        <item>"Affet ve affedil."</item>
+        <item>"İhlas azı çok eder."</item>
+        <item>"Tevazu ile yürü; yeryüzü Allah\'ındır."</item>
+        <item>"Dilini koru; kaderini şekillendirir."</item>
+        <item>"Şükür, daha fazlasının anahtarıdır."</item>
+        <item>"Kuran, kalpler için ilkbahardır."</item>
+        <item>"Gece namazları imanın köklerini sular."</item>
+        <item>"Kendinize karşı bile olsa gerçeği söyleyin."</item>
+        <item>"Gülümsemek sadakadır."</item>
+        <item>"Allah katında olan sonsuza dek kalır."</item>
+        <item>"Haya, müminin güzelliğidir."</item>
+        <item>"Helalı ara, bereket gelir."</item>
+        <item>"Allah\'a ümit hiç kırılmaz."</item>
+        <item>"İçini düzelt, dışın düzelir."</item>
+        <item>"Sözünü tut; mizanda ağırlık yapar."</item>
+        <item>"İmtihanlar kalbi ayna gibi cilar."</item>
+        <item>"Ölümü hatırla, hayat değerli olur."</item>
+        <item>"Başkalarına yardım et; melekler sana yardım eder."</item>
+        <item>"Her şafak yeni bir rahmet taşır."</item>
+        <item>"Günü tevbe ve şükürle bitir."</item>
+    </string-array>
+
+    <string-array name="month_names">
+        <item>Ocak</item>
+        <item>Şubat</item>
+        <item>Mart</item>
+        <item>Nisan</item>
+        <item>Mayıs</item>
+        <item>Haziran</item>
+        <item>Temmuz</item>
+        <item>Ağustos</item>
+        <item>Eylül</item>
+        <item>Ekim</item>
+        <item>Kasım</item>
+        <item>Aralık</item>
+    </string-array>
+
+    <!-- İsteğe bağlı: kısa adlar -->
+    <string-array name="month_names_short">
+        <item>Oca</item><item>Şub</item><item>Mar</item><item>Nis</item>
+        <item>May</item><item>Haz</item><item>Tem</item><item>Ağu</item>
+        <item>Eyl</item><item>Eki</item><item>Kas</item><item>Ara</item>
+
+
+    </string-array>
+
+    <!-- Islamic Calendar -->
+    <string name="islamic_calendar">İslami Takvim</string>
+    <string name="ramadan_kareem">Hayırlı Ramazanlar</string>
+    <string name="important_dates">Önemli Günler</string>
+    <string name="today">Bugün</string>
+    <string name="hijri_date_fmt">%1$s %2$s %3$s</string>
+
+    <!-- Hijri Months -->
+    <string name="hijri_month_1">Muharrem</string>
+    <string name="hijri_month_2">Safer</string>
+    <string name="hijri_month_3">Rebiülevvel</string>
+    <string name="hijri_month_4">Rebiülahir</string>
+    <string name="hijri_month_5">Cemaziyelevvel</string>
+    <string name="hijri_month_6">Cemaziyelahir</string>
+    <string name="hijri_month_7">Recep</string>
+    <string name="hijri_month_8">Şaban</string>
+    <string name="hijri_month_9">Ramazan</string>
+    <string name="hijri_month_10">Şevval</string>
+    <string name="hijri_month_11">Zilkade</string>
+    <string name="hijri_month_12">Zilhicce</string>
+
+    <!-- Islamic Events -->
+    <string name="event_new_year">Hicri Yılbaşı</string>
+    <string name="event_ashura">Aşure Günü</string>
+    <string name="event_mawlid">Mevlid Kandili</string>
+    <string name="event_isra_miraj">Miraç Kandili</string>
+    <string name="event_berat">Berat Kandili</string>
+    <string name="event_ramadan">Ramazan Başlangıcı</string>
+    <string name="event_kadir">Kadir Gecesi</string>
+    <string name="event_eid_fitr">Ramazan Bayramı</string>
+    <string name="event_arafah">Arife Günü</string>
+    <string name="event_eid_adha">Kurban Bayramı</string>
+    <string name="ui_scale">Yazı Boyutu</string>
+
+    <!-- Hakkında & Yasal -->
+    <string name="privacy_policy">Gizlilik Politikası</string>
+    <string name="rate_app">Uygulamayı Oyla</string>
+    <string name="rate_app_desc">Play Store\'da bizi değerlendirin</string>
+    <string name="share_app_text">Bu Namaz Vakitleri uygulamasını dene: https://play.google.com/store/apps/details?id=com.furkan.prayerapp</string>
+    <string name="version_fmt">Sürüm: %s</string>
+</resources>

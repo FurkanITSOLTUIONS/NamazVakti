@@ -1,0 +1,202 @@
+<resources>
+    <!-- App -->
+    <string name="app_name">Gebetszeiten</string>
+
+    <!-- Navigation -->
+    <string name="prayer_times">Gebetszeiten</string>
+    <string name="qibla">Qibla</string>
+    <string name="tasbih">Tasbih</string>
+    <string name="settings">Einstellungen</string>
+
+    <!-- Prayer Times Screen -->
+    <string name="loading_prayer_times">Gebetszeiten werden geladen…</string>
+    <string name="daily_wisdom">Tägliche Weisheit</string>
+    <string name="next_prayer">Nächstes Gebet</string>
+    <string name="time_remaining">Verbleibende Zeit</string>
+    <string name="prayer_time">Gebetszeit</string>
+    <string name="toggle_to_daily">Tagesansicht</string>
+    <string name="toggle_to_monthly">Monatsansicht</string>
+
+    <!-- Prayer Names -->
+    <string name="fajr">Fajr</string>
+    <string name="sunrise">Sonnenaufgang</string>
+    <string name="dhuhr">Dhuhr</string>
+    <string name="asr">Asr</string>
+    <string name="maghrib">Maghrib</string>
+    <string name="isha">Isha</string>
+
+    <!-- Monthly View -->
+    <string name="date">Datum</string>
+    <string name="fajr_short">Fajr</string>
+    <string name="dhuhr_short">Dhuhr</string>
+    <string name="asr_short">Asr</string>
+    <string name="maghrib_short">Maghrib</string>
+    <string name="isha_short">Isha</string>
+
+    <!-- Location -->
+    <string name="qibla_getting_location">Standort wird abgerufen…</string>
+    <string name="change_location_title">Standort Ändern</string>
+    <string name="use_gps">Gerätestandort Verwenden</string>
+    <string name="city_name">Stadt</string>
+    <string name="country_name">Land</string>
+    <string name="unknown_location">Unbekannter Standort</string>
+    <string name="coords_fmt">%.4f, %.4f</string>
+    <string name="please_enter_city">Bitte geben Sie einen Stadtnamen ein</string>
+
+    <!-- Errors -->
+    <string name="qibla_permission_denied">Standortberechtigung verweigert</string>
+    <string name="qibla_permission_denied_system">Standortberechtigung vom System verweigert</string>
+    <string name="error_loading_times">Fehler beim Laden der Gebetszeiten</string>
+    <string name="enable_gps">Bitte GPS aktivieren</string>
+    <string name="unknown_error">Unbekannter Fehler aufgetreten</string>
+    <string name="retry">Erneut Versuchen</string>
+
+    <!-- Qibla Screen -->
+    <string name="qibla_direction">Qibla Richtung</string>
+    <string name="current_direction">Aktuelle Richtung</string>
+    <string name="qibla_at">Qibla Richtung</string>
+    <string name="aligned_with_qibla">✓ Mit Qibla Ausgerichtet</string>
+    <string name="rotate_until_aligned">Drehen Sie Ihr Gerät, bis der Indikator mit Norden übereinstimmt</string>
+    <string name="calibrating_compass">Kompass wird kalibriert…</string>
+    <string name="location_fmt">Standort: %1$s, %2$s</string>
+    <string name="coords_label_fmt">Koord: %1$s, %2$s</string>
+    <string name="enable_location">Standort aktivieren</string>
+    <string name="refresh_location">Standort aktualisieren</string>
+    <string name="no_compass_sensor">Kein Kompass-Sensor gefunden.</string>
+    <string name="perfect_alignment">Perfekte Ausrichtung</string>
+
+    <!-- Tasbih Screen -->
+    <string name="digital_tasbih">Digitaler Tasbih</string>
+    <string name="current_count">Aktuelle Zählung</string>
+    <string name="target">Ziel</string>
+    <string name="cycles_completed">Zyklen</string>
+    <string name="tap_to_count">Tippen zum Zählen</string>
+    <string name="reset">Zurücksetzen</string>
+    <string name="set_target">Ziel Festlegen</string>
+    <string name="choose_target_count">Zielzahl wählen:</string>
+    <string name="custom_target">Benutzerdefiniertes Ziel</string>
+    <string name="reset_count">Zähler Zurücksetzen?</string>
+    <string name="reset_count_confirmation">Sind Sie sicher, dass Sie den Zähler zurücksetzen möchten?</string>
+
+    <!-- Settings Screen -->
+    <string name="notifications">Benachrichtigungen</string>
+    <string name="prayer_notifications">Gebetsbenachrichtigungen</string>
+    <string name="prayer_notifications_desc">Benachrichtigungen vor Gebetszeiten erhalten</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_desc">Bei Benachrichtigung vibrieren</string>
+    <string name="appearance">Aussehen</string>
+    <string name="language">Sprache</string>
+    <string name="dark_mode">Dunkler Modus</string>
+    <string name="dark_mode_desc">Dunkles Design verwenden</string>
+    <string name="prayer_settings">Gebetseinstellungen</string>
+    <string name="calculation_method">Berechnungsmethode</string>
+    <string name="about">Über</string>
+    <string name="about_app">Über App</string>
+    <string name="about_app_desc">Version und Informationen</string>
+    <string name="share_app">App Teilen</string>
+    <string name="share_app_desc">Mit Freunden teilen</string>
+    <string name="select_language">Sprache Wählen</string>
+    <string name="system_default">Systemstandard</string>
+    <string name="version">Version: %s</string>
+    <string name="app_description">Eine moderne islamische Gebetszeiten-App mit Qibla-Richtung und digitalem Tasbih-Zähler.</string>
+    <string name="developed_by">Entwickelt von %s</string>
+
+    <!-- Calculation Methods -->
+    <string name="calc_method">Berechnungsmethode</string>
+    <string name="calc_method_desc">Wählen Sie Ihre bevorzugte Berechnungsmethode</string>
+    <string name="asr_school">Asr Berechnung</string>
+    <string name="hanafi">Hanafi (Späterer Asr)</string>
+    <string name="shafi">Shafi (Standard)</string>
+    <string name="high_latitude">Hohe Breitengrad-Anpassung</string>
+    <string name="angle_based">Winkelbasiert</string>
+    <string name="middle_night">Mitte der Nacht</string>
+    <string name="one_seventh">Ein Siebtel</string>
+    <string name="language_desc">Neustart erforderlich nach Sprachwechsel</string>
+
+    <!-- Common -->
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="close">Schließen</string>
+    <string name="confirm">Bestätigen</string>
+    <string name="change">Ändern</string>
+    <string name="monthly_calendar">Monatskalender</string>
+    <string name="ask_permission">Erlaubnis Anfragen</string>
+
+    <string name="sound_selection_fajr">Fajr Gebetsruf</string>
+    <string name="sound_selection_dhuhr">Dhuhr Gebetsruf</string>
+    <string name="sound_selection_asr">Asr Gebetsruf</string>
+    <string name="sound_selection_maghrib">Maghrib Gebetsruf</string>
+    <string name="sound_selection_isha">Isha Gebetsruf</string>
+    <string name="api_source">Gebetszeitenquelle</string>
+    <string name="source_diyanet">Diyanet (Türkei)</string>
+    <string name="source_aladhan">Aladhan API (Weltweit)</string>
+    <string name="test_dialog_title">Welches Gebet testen?</string>
+
+    <!-- Adhan Sound Settings -->
+    <string name="adhan_sound">Gebetsruf</string>
+    <string name="test_notification">Testbenachrichtigung</string>
+    <string name="test_notification_desc">Gebetsruf und Benachrichtigung testen</string>
+    <string name="select_from_device">Vom Gerät auswählen</string>
+    <string name="default_adhan">Standard Gebetsruf</string>
+    <string name="custom_selected">Benutzerdefinierter Ton ausgewählt</string>
+    <string name="adhan_sound_desc">Gebetsruf für Benachrichtigungen wählen</string>
+    <string name="test_sound">Ton Testen</string>
+    <string name="sound_default">Standard</string>
+    <string name="sound_fajr">Nasip - Fajr</string>
+    <string name="sound_dhuhr">Nasip - Dhuhr</string>
+    <string name="sound_asr">Nasip - Asr</string>
+    <string name="sound_maghrib">Nasip - Maghrib</string>
+    <string name="sound_isha">Nasip - Isha</string>
+    <string name="sound_custom">Benutzerdefinierte Auswahl</string>
+    <string name="test_title_fmt">Test: %s</string>
+    <string name="test_body_fmt">Teste %s Ton...</string>
+
+    <!-- Calculation Method Names -->
+    <string name="method_diyanet">Diyanet (Türkei)</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_egypt">Egyptian General Authority</string>
+    <string name="method_makkah">Umm Al-Qura (Makkah)</string>
+    <string name="method_karachi">Karachi</string>
+    <string name="method_tehran">Tehran</string>
+    <string name="method_unknown">Unbekannt</string>
+
+    <!-- Notifications Channel -->
+    <string name="notif_channel_name">Gebetsbenachrichtigungen</string>
+    <string name="notif_channel_desc">Warnungen zu Gebetszeiten</string>
+    <string name="notif_test_title">Benachrichtigungen aktiviert</string>
+    <string name="notif_test_body">Sie erhalten Warnungen vor den Gebetszeiten.</string>
+
+    <!-- Islamic Calendar -->
+    <string name="islamic_calendar">Islamischer Kalender</string>
+    <string name="ramadan_kareem">Ramadan Kareem</string>
+    <string name="important_dates">Wichtige Termine</string>
+    <string name="today">Heute</string>
+    <string name="hijri_date_fmt">%1$s %2$s %3$s</string>
+
+    <!-- Hijri Months -->
+    <string name="hijri_month_1">Muharram</string>
+    <string name="hijri_month_2">Safar</string>
+    <string name="hijri_month_3">Rabi\' al-awwal</string>
+    <string name="hijri_month_4">Rabi\' al-thani</string>
+    <string name="hijri_month_5">Dschumada al-ula</string>
+    <string name="hijri_month_6">Dschumada al-uchra</string>
+    <string name="hijri_month_7">Radschab</string>
+    <string name="hijri_month_8">Scha\'ban</string>
+    <string name="hijri_month_9">Ramadan</string>
+    <string name="hijri_month_10">Schawwal</string>
+    <string name="hijri_month_11">Dhu l-qa\'da</string>
+    <string name="hijri_month_12">Dhu l-hiddscha</string>
+
+    <!-- Islamic Events -->
+    <string name="event_new_year">Islamisches Neujahr</string>
+    <string name="event_ashura">Aschura</string>
+    <string name="event_mawlid">Maulid an-Nabi</string>
+    <string name="event_isra_miraj">Isra und Mi\'radsch</string>
+    <string name="event_berat">Lailat al-Bara\'a</string>
+    <string name="event_ramadan">Ramadan Beginn</string>
+    <string name="event_kadir">Lailat al-Qadr</string>
+    <string name="event_eid_fitr">Fest des Fastenbrechens</string>
+    <string name="event_arafah">Tag von Arafat</string>
+    <string name="event_eid_adha">Opferfest</string>
+    <string name="ui_scale">UI-Skalierung</string>
+</resources>

@@ -1,0 +1,225 @@
+<resources>
+    <!-- App -->
+    <string name="app_name">Gebetstijden</string>
+
+    <!-- Navigation -->
+    <string name="prayer_times">Gebetstijden</string>
+    <string name="qibla">Qibla</string>
+    <string name="tasbih">Tasbih</string>
+    <string name="settings">Instellingen</string>
+
+    <!-- Prayer Times Screen -->
+    <string name="loading_prayer_times">Gebetstijden laden…</string>
+    <string name="daily_wisdom">Dagelijkse Wijsheid</string>
+    <string name="next_prayer">Volgend Gebed</string>
+    <string name="time_remaining">Resterende Tijd</string>
+    <string name="prayer_time">Gebedstijd</string>
+    <string name="toggle_to_daily">Dagweergave</string>
+    <string name="toggle_to_monthly">Maandweergave</string>
+
+    <!-- Prayer Names -->
+    <string name="fajr">Fajr</string>
+    <string name="sunrise">Zonsopgang</string>
+    <string name="dhuhr">Dhuhr</string>
+    <string name="asr">Asr</string>
+    <string name="maghrib">Maghrib</string>
+    <string name="isha">Isha</string>
+
+    <!-- Monthly View -->
+    <string name="date">Datum</string>
+    <string name="fajr_short">Fajr</string>
+    <string name="dhuhr_short">Dhuhr</string>
+    <string name="asr_short">Asr</string>
+    <string name="maghrib_short">Maghrib</string>
+    <string name="isha_short">Isha</string>
+
+    <!-- Location -->
+    <string name="qibla_getting_location">Locatie ophalen…</string>
+    <string name="change_location_title">Locatie Wijzigen</string>
+    <string name="use_gps">Apparaatlocatie Gebruiken</string>
+    <string name="city_name">Stad</string>
+    <string name="country_name">Land</string>
+    <string name="unknown_location">Onbekende Locatie</string>
+    <string name="coords_fmt">%.4f, %.4f</string>
+    <string name="please_enter_city">Voer een stadsnaam in</string>
+
+    <!-- Errors -->
+    <string name="qibla_permission_denied">Locatietoestemming geweigerd</string>
+    <string name="qibla_permission_denied_system">Locatietoestemming geweigerd door systeem</string>
+    <string name="error_loading_times">Fout bij laden gebetstijden</string>
+    <string name="enable_gps">Schakel GPS in</string>
+    <string name="unknown_error">Onbekende fout opgetreden</string>
+    <string name="retry">Opnieuw Proberen</string>
+
+    <!-- Qibla Screen -->
+    <string name="qibla_direction">Qibla Richting</string>
+    <string name="current_direction">Huidige Richting</string>
+    <string name="qibla_at">Qibla Richting</string>
+    <string name="aligned_with_qibla">✓ Uitgelijnd met Qibla</string>
+    <string name="rotate_until_aligned">Draai je apparaat totdat de indicator overeenkomt met het noorden</string>
+    <string name="calibrating_compass">Kompas kalibreren…</string>
+    <string name="location_fmt">Locatie: %1$s, %2$s</string>
+    <string name="coords_label_fmt">Coords: %1$s, %2$s</string>
+    <string name="enable_location">Locatie inschakelen</string>
+    <string name="refresh_location">Locatie vernieuwen</string>
+    <string name="no_compass_sensor">Geen kompassensor gevonden.</string>
+    <string name="perfect_alignment">Perfecte Uitlijning</string>
+
+    <!-- Tasbih Screen -->
+    <string name="digital_tasbih">Digitale Tasbih</string>
+    <string name="current_count">Huidige Telling</string>
+    <string name="target">Doel</string>
+    <string name="cycles_completed">Cycli</string>
+    <string name="tap_to_count">Tik om te Tellen</string>
+    <string name="reset">Resetten</string>
+    <string name="set_target">Doel Instellen</string>
+    <string name="choose_target_count">Kies doelgetal:</string>
+    <string name="custom_target">Aangepast Doel</string>
+    <string name="reset_count">Teller Resetten?</string>
+    <string name="reset_count_confirmation">Weet je zeker dat je de teller wilt resetten?</string>
+
+    <!-- Settings Screen -->
+    <string name="notifications">Meldingen</string>
+    <string name="prayer_notifications">Gebedsmeldingen</string>
+    <string name="prayer_notifications_desc">Ontvang meldingen voor gebetstijden</string>
+    <string name="vibration">Trilling</string>
+    <string name="vibration_desc">Trillen bij melding</string>
+    <string name="appearance">Uiterlijk</string>
+    <string name="language">Taal</string>
+    <string name="dark_mode">Donkere Modus</string>
+    <string name="dark_mode_desc">Donker thema gebruiken</string>
+    <string name="prayer_settings">Gebedsinstellingen</string>
+    <string name="calculation_method">Berekeningsmethode</string>
+    <string name="about">Over</string>
+    <string name="about_app">Over App</string>
+    <string name="about_app_desc">Versie en informatie</string>
+    <string name="share_app">App Delen</string>
+    <string name="share_app_desc">Deel met vrienden</string>
+    <string name="select_language">Selecteer Taal</string>
+    <string name="system_default">Systeemstandaard</string>
+    <string name="version">Versie: %s</string>
+    <string name="app_description">Een moderne islamitische gebetstijden-app met Qibla-richting en digitale Tasbih-teller.</string>
+    <string name="developed_by">Ontwikkeld door %s</string>
+
+    <!-- Calculation Methods -->
+    <string name="calc_method">Berekeningsmethode</string>
+    <string name="calc_method_desc">Kies je voorkeursberekeningsmethode</string>
+    <string name="asr_school">Asr Berekening</string>
+    <string name="hanafi">Hanafi (Later Asr)</string>
+    <string name="shafi">Shafi (Standaard)</string>
+    <string name="high_latitude">Hoge Breedtegraad Aanpassing</string>
+    <string name="angle_based">Op Hoek Gebaseerd</string>
+    <string name="middle_night">Midden van de Nacht</string>
+    <string name="one_seventh">Een Zevende</string>
+    <string name="language_desc">Herstart vereist na taalwijziging</string>
+
+    <!-- Common -->
+    <string name="save">Opslaan</string>
+    <string name="cancel">Annuleren</string>
+    <string name="close">Sluiten</string>
+    <string name="confirm">Bevestigen</string>
+    <string name="change">Wijzigen</string>
+    <string name="monthly_calendar">Maandkalender</string>
+    <string name="ask_permission">Toestemming Vragen</string>
+
+    <string name="sound_selection_fajr">Fajr Adhan Geluid</string>
+    <string name="sound_selection_dhuhr">Dhuhr Adhan Geluid</string>
+    <string name="sound_selection_asr">Asr Adhan Geluid</string>
+    <string name="sound_selection_maghrib">Maghrib Adhan Geluid</string>
+    <string name="sound_selection_isha">Isha Adhan Geluid</string>
+    <string name="api_source">Gebedstijden Bron</string>
+    <string name="source_diyanet">Diyanet (Turkije)</string>
+    <string name="source_aladhan">Aladhan API (Wereldwijd)</string>
+    <string name="test_dialog_title">Welk gebed testen?</string>
+
+    <!-- Adhan Sound Settings -->
+    <string name="adhan_sound">Adhan Geluid</string>
+    <string name="test_notification">Test Melding</string>
+    <string name="test_notification_desc">Test adhan geluid en melding</string>
+    <string name="select_from_device">Selecteer van apparaat</string>
+    <string name="default_adhan">Standaard Adhan</string>
+    <string name="custom_selected">Aangepast geluid geselecteerd</string>
+    <string name="adhan_sound_desc">Kies adhan geluid voor meldingen</string>
+    <string name="test_sound">Test Geluid</string>
+    <string name="sound_default">Standaard</string>
+    <string name="sound_fajr">Nasip - Fajr</string>
+    <string name="sound_dhuhr">Nasip - Dhuhr</string>
+    <string name="sound_asr">Nasip - Asr</string>
+    <string name="sound_maghrib">Nasip - Maghrib</string>
+    <string name="sound_isha">Nasip - Isha</string>
+    <string name="sound_custom">Aangepaste Selectie</string>
+    <string name="test_title_fmt">Test: %s</string>
+    <string name="test_body_fmt">Testen %s geluid...</string>
+
+    <!-- Calculation Method Names -->
+    <string name="method_diyanet">Diyanet (Turkije)</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_egypt">Egyptian General Authority</string>
+    <string name="method_makkah">Umm Al-Qura (Makkah)</string>
+    <string name="method_karachi">Karachi</string>
+    <string name="method_tehran">Tehran</string>
+    <string name="method_unknown">Onbekend</string>
+
+    <!-- Notifications Channel -->
+    <string name="notif_channel_name">Gebedsmeldingen</string>
+    <string name="notif_channel_desc">Waarschuwingen voor gebedstijden</string>
+    <string name="notif_test_title">Meldingen ingeschakeld</string>
+    <string name="notif_test_body">Je ontvangt waarschuwingen voor gebedstijden.</string>
+
+    <!-- Maandnamen -->
+    <string-array name="month_names">
+        <item>januari</item>
+        <item>februari</item>
+        <item>maart</item>
+        <item>april</item>
+        <item>mei</item>
+        <item>juni</item>
+        <item>juli</item>
+        <item>augustus</item>
+        <item>september</item>
+        <item>oktober</item>
+        <item>november</item>
+        <item>december</item>
+    </string-array>
+
+    <!-- Optioneel: korte namen -->
+    <string-array name="month_names_short">
+        <item>jan</item><item>feb</item><item>mrt</item><item>apr</item>
+        <item>mei</item><item>jun</item><item>jul</item><item>aug</item>
+        <item>sep</item><item>okt</item><item>nov</item><item>dec</item>
+    </string-array>
+
+    <!-- Islamic Calendar -->
+    <string name="islamic_calendar">Islamitische Kalender</string>
+    <string name="ramadan_kareem">Ramadan Kareem</string>
+    <string name="important_dates">Belangrijke Data</string>
+    <string name="today">Vandaag</string>
+    <string name="hijri_date_fmt">%1$s %2$s %3$s</string>
+
+    <!-- Hijri Months -->
+    <string name="hijri_month_1">Muharram</string>
+    <string name="hijri_month_2">Safar</string>
+    <string name="hijri_month_3">Rabi\' al-awwal</string>
+    <string name="hijri_month_4">Rabi\' al-thani</string>
+    <string name="hijri_month_5">Djumada al-awwal</string>
+    <string name="hijri_month_6">Djumada al-thani</string>
+    <string name="hijri_month_7">Radjab</string>
+    <string name="hijri_month_8">Sha\'ban</string>
+    <string name="hijri_month_9">Ramadan</string>
+    <string name="hijri_month_10">Shawwal</string>
+    <string name="hijri_month_11">Dhu al-Qi\'dah</string>
+    <string name="hijri_month_12">Dhu al-Hijjah</string>
+
+    <!-- Islamic Events -->
+    <string name="event_new_year">Islamitisch Nieuwjaar</string>
+    <string name="event_ashura">Ashura</string>
+    <string name="event_mawlid">Mawlid an-Nabi</string>
+    <string name="event_isra_miraj">Isra en Mi\'raj</string>
+    <string name="event_berat">Lailat al-Bara\'at</string>
+    <string name="event_ramadan">Begin van de Ramadan</string>
+    <string name="event_kadir">Lailat al-Qadr</string>
+    <string name="event_eid_fitr">Suikerfeest</string>
+    <string name="event_arafah">Dag van Arafah</string>
+    <string name="event_eid_adha">Offerfeest</string>
+    <string name="ui_scale">UI Schaal</string>
+</resources>

@@ -1,0 +1,271 @@
+<resources>
+    <!-- App -->
+    <string name="app_name">Prayer Times</string>
+    <string name="app_description">A modern Islamic prayer times app with Qibla direction and digital Tasbih counter.</string>
+    <string name="developed_by">Developed by %s</string>
+    <string name="version">Version: %s</string>
+
+    <!-- Navigation -->
+    <string name="prayer_times">Prayer Times</string>
+    <string name="qibla">Qibla</string>
+    <string name="tasbih">Tasbih</string>
+    <string name="settings">Settings</string>
+
+    <!-- Prayer Times Screen -->
+    <string name="loading">Loading…</string>
+    <string name="loading_prayer_times">Loading prayer times…</string>
+    <string name="daily_wisdom">Daily Wisdom</string>
+    <string name="next_prayer">Next Prayer</string>
+    <string name="time_remaining">Time Remaining</string>
+    <string name="prayer_time">Prayer Time</string>
+    <string name="toggle_to_daily">Daily View</string>
+    <string name="toggle_to_monthly">Monthly View</string>
+
+    <!-- Prayer Names -->
+    <string name="fajr">Fajr</string>
+    <string name="sunrise">Sunrise</string>
+    <string name="dhuhr">Dhuhr</string>
+    <string name="asr">Asr</string>
+    <string name="maghrib">Maghrib</string>
+    <string name="isha">Isha</string>
+
+    <!-- Monthly View -->
+    <string name="date">Date</string>
+    <string name="fajr_short">Fajr</string>
+    <string name="dhuhr_short">Dhuhr</string>
+    <string name="asr_short">Asr</string>
+    <string name="maghrib_short">Maghrib</string>
+    <string name="isha_short">Isha</string>
+
+    <!-- Location -->
+    <string name="qibla_getting_location">Getting location…</string>
+    <string name="change_location_title">Change Location</string>
+    <string name="use_gps">Use Device Location</string>
+    <string name="city_name">City</string>
+    <string name="country_name">Country</string>
+    <string name="unknown_location">Unknown Location</string>
+    <string name="coords_fmt">%.4f, %.4f</string>
+    <string name="please_enter_city">Please enter a city name</string>
+
+    <!-- Errors -->
+    <string name="qibla_permission_denied">Location permission denied</string>
+    <string name="qibla_permission_denied_system">Location permission denied by system</string>
+    <string name="error_loading_times">Error loading prayer times</string>
+    <string name="enable_gps">Please enable GPS</string>
+    <string name="unknown_error">Unknown error occurred</string>
+    <string name="retry">Retry</string>
+
+    <!-- Qibla Screen -->
+    <string name="qibla_direction">Qibla Direction</string>
+    <string name="current_direction">Current Direction</string>
+    <string name="qibla_at">Qibla Direction</string>
+    <string name="aligned_with_qibla">✓ Aligned with Qibla</string>
+    <string name="rotate_until_aligned">Rotate your device until the indicator aligns with North</string>
+    <string name="calibrating_compass">Calibrating compass…</string>
+    <string name="location_fmt">Location: %1$s, %2$s</string>
+    <string name="coords_label_fmt">Coords: %1$s, %2$s</string>
+    <string name="enable_location">Enable Location</string>
+    <string name="refresh_location">Refresh Location</string>
+    <string name="no_compass_sensor">No compass sensor found on your device.</string>
+    <string name="perfect_alignment">Perfect Alignment</string>
+
+    <!-- Tasbih Screen -->
+    <string name="digital_tasbih">Digital Tasbih</string>
+    <string name="current_count">Current Count</string>
+    <string name="target">Target</string>
+    <string name="cycles_completed">Cycles</string>
+    <string name="tap_to_count">Tap to Count</string>
+    <string name="reset">Reset</string>
+    <string name="set_target">Set Target</string>
+    <string name="choose_target_count">Choose target count:</string>
+    <string name="custom_target">Custom Target</string>
+    <string name="reset_count">Reset Count?</string>
+    <string name="reset_count_confirm">Are you sure you want to reset the counter?</string>
+    <string name="reset_count_confirmation">Are you sure you want to reset the counter?</string>
+    <string name="quick_presets">Quick Presets</string>
+    <string name="enter_target">Enter target</string>
+
+    <!-- Settings Screen -->
+    <string name="notifications">Notifications</string>
+    <string name="prayer_notifications">Prayer Notifications</string>
+    <string name="prayer_notifications_desc">Receive notifications before prayer times</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_desc">Vibrate when notification arrives</string>
+    <string name="appearance">Appearance</string>
+    <string name="language">Language</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="dark_mode_desc">Use dark theme</string>
+    <string name="prayer_settings">Prayer Settings</string>
+    <string name="calculation_method">Calculation Method</string>
+    <string name="about">About</string>
+    <string name="about_app">About App</string>
+    <string name="about_app_desc">Version and information</string>
+    <string name="share_app">Share App</string>
+    <string name="share_app_desc">Share with friends</string>
+    <string name="select_language">Select Language</string>
+    <string name="system_default">System Default</string>
+    <string name="language_desc">Restart required after changing language</string>
+
+    <!-- Calculation Methods -->
+    <string name="calc_method">Calculation Method</string>
+    <string name="calc_method_desc">Choose your preferred calculation method</string>
+    <string name="asr_school">Asr Calculation</string>
+    <string name="hanafi">Hanafi (Later Asr)</string>
+    <string name="shafi">Shafi (Standard)</string>
+    <string name="high_latitude">High Latitude Adjustment</string>
+    <string name="angle_based">Angle Based</string>
+    <string name="middle_night">Middle of Night</string>
+    <string name="one_seventh">One Seventh</string>
+
+    <!-- Notifications Channel -->
+    <string name="notif_channel_name">Prayer Notifications</string>
+    <string name="notif_channel_desc">Alerts related to prayer times</string>
+    <string name="notif_test_title">Notifications enabled</string>
+    <string name="notif_test_body">You will receive alerts before prayer times.</string>
+
+    <!-- Adhan Sound Settings -->
+    <string name="adhan_sound">Adhan Sound</string>
+    <string name="test_notification">Test Notification</string>
+    <string name="test_notification_desc">Test adhan sound and notification</string>
+    <string name="select_from_device">Select from device</string>
+    <string name="default_adhan">Default Adhan</string>
+    <string name="custom_selected">Custom sound selected</string>
+    <string name="adhan_sound_desc">Choose adhan sound for prayer notifications</string>
+    <string name="test_sound">Test Sound</string>
+    <string name="sound_default">Default</string>
+    <string name="sound_fajr">Nasip - Fajr</string>
+    <string name="sound_dhuhr">Nasip - Dhuhr</string>
+    <string name="sound_asr">Nasip - Asr</string>
+    <string name="sound_maghrib">Nasip - Maghrib</string>
+    <string name="sound_isha">Nasip - Isha</string>
+    <string name="sound_custom">Custom Selection</string>
+    <string name="test_title_fmt">Test: %s</string>
+    <string name="test_body_fmt">Testing %s sound...</string>
+
+    <!-- Calculation Method Names -->
+    <string name="method_diyanet">Diyanet (Turkey)</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_egypt">Egyptian General Authority</string>
+    <string name="method_makkah">Umm Al-Qura (Makkah)</string>
+    <string name="method_karachi">Karachi</string>
+    <string name="method_tehran">Tehran</string>
+    <string name="method_unknown">Unknown</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="confirm">Confirm</string>
+    <string name="change">Change</string>
+    <string name="monthly_calendar">Monthly Calendar</string>
+    <string name="ask_permission">Request Permission</string>
+
+    <string name="sound_selection_fajr">Fajr Adhan Sound</string>
+    <string name="sound_selection_dhuhr">Dhuhr Adhan Sound</string>
+    <string name="sound_selection_asr">Asr Adhan Sound</string>
+    <string name="sound_selection_maghrib">Maghrib Adhan Sound</string>
+    <string name="sound_selection_isha">Isha Adhan Sound</string>
+    <string name="api_source">Prayer Time Source</string>
+    <string name="source_diyanet">Diyanet (Turkey)</string>
+    <string name="source_aladhan">Aladhan API (Global)</string>
+    <string name="test_dialog_title">Test Which Prayer?</string>
+
+    <!-- Daily Wisdom -->
+    <string-array name="poems_daily">
+        <item>"Be grateful; blessings will increase."</item>
+        <item>"Hearts find rest in the remembrance of Allah."</item>
+        <item>"Patience is light; it brightens hardship."</item>
+        <item>"Prayer lifts the soul above worries."</item>
+        <item>"Trust Allah; His plan is perfect."</item>
+        <item>"Give in secret; He sees and rewards."</item>
+        <item>"Knowledge without action is a lamp without oil."</item>
+        <item>"Begin with Bismillah; end with Alhamdulillah."</item>
+        <item>"Soft words heal; harsh ones wound."</item>
+        <item>"Dua changes what you cannot reach."</item>
+        <item>"Character is faith in motion."</item>
+        <item>"Forgive, and be forgiven."</item>
+        <item>"Sincerity turns little into much."</item>
+        <item>"Walk humbly; the earth is Allah\'s."</item>
+        <item>"Guard your tongue; it shapes your destiny."</item>
+        <item>"Gratitude is the key to more."</item>
+        <item>"The Quran is spring for the hearts."</item>
+        <item>"Night prayers water the roots of iman."</item>
+        <item>"Speak truth even against yourself."</item>
+        <item>"A smile is charity."</item>
+        <item>"What\'s with Allah remains forever."</item>
+        <item>"Modesty is beauty of the believer."</item>
+        <item>"Seek halal, barakah follows."</item>
+        <item>"Hope in Allah never breaks."</item>
+        <item>"Rectify the inner, the outer will follow."</item>
+        <item>"Keep promises; they weigh on the Scale."</item>
+        <item>"Trials polish the heart like mirrors."</item>
+        <item>"Remember death, life becomes precious."</item>
+        <item>"Help others; angels help you."</item>
+        <item>"Every dawn holds a new mercy."</item>
+        <item>"End your day with repentance and thanks."</item>
+    </string-array>
+
+    <string-array name="month_names">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+
+    <!-- Optional: short names -->
+    <string-array name="month_names_short">
+        <item>Jan</item><item>Feb</item><item>Mar</item><item>Apr</item>
+        <item>May</item><item>Jun</item><item>Jul</item><item>Aug</item>
+        <item>Sep</item><item>Oct</item><item>Nov</item><item>Dec</item>
+    </string-array>
+
+    <!-- Islamic Calendar -->
+    <string name="islamic_calendar">Islamic Calendar</string>
+    <string name="ramadan_kareem">Ramadan Kareem</string>
+    <string name="important_dates">Important Dates</string>
+    <string name="today">Today</string>
+    <string name="hijri_date_fmt">%1$s %2$s %3$s</string>
+
+    <!-- Hijri Months -->
+    <string name="hijri_month_1">Muharram</string>
+    <string name="hijri_month_2">Safar</string>
+    <string name="hijri_month_3">Rabi\' al-awwal</string>
+    <string name="hijri_month_4">Rabi\' al-thani</string>
+    <string name="hijri_month_5">Jumada al-awwal</string>
+    <string name="hijri_month_6">Jumada al-thani</string>
+    <string name="hijri_month_7">Rajab</string>
+    <string name="hijri_month_8">Sha\'ban</string>
+    <string name="hijri_month_9">Ramadan</string>
+    <string name="hijri_month_10">Shawwal</string>
+    <string name="hijri_month_11">Dhu al-Qi\'dah</string>
+    <string name="hijri_month_12">Dhu al-Hijjah</string>
+
+    <!-- Islamic Events -->
+    <string name="event_new_year">Islamic New Year</string>
+    <string name="event_ashura">Ashura</string>
+    <string name="event_mawlid">Mawlid al-Nabi</string>
+    <string name="event_isra_miraj">Isra and Mi\'raj</string>
+    <string name="event_berat">Laylat al-Bara\'at</string>
+    <string name="event_ramadan">Ramadan Start</string>
+    <string name="event_kadir">Laylat al-Qadr</string>
+    <string name="event_eid_fitr">Eid al-Fitr</string>
+    <string name="event_arafah">Day of Arafah</string>
+    <string name="event_eid_adha">Eid al-Adha</string>
+    <string name="ui_scale">UI Scale</string>
+
+    <!-- About & Legal -->
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy_url">https://pages.flycricket.io/prayer-app/privacy.html</string>
+    <string name="rate_app">Rate App</string>
+    <string name="rate_app_desc">Rate us on Play Store</string>
+    <string name="share_app_text">Check out this Prayer App: https://play.google.com/store/apps/details?id=com.furkan.prayerapp</string>
+    <string name="version_fmt">Version: %s</string>
+</resources>
