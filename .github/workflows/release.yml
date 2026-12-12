@@ -127,16 +127,17 @@ jobs:
         if: steps.ios_build.outcome == 'failure'
         run: |
           LOG="$RUNNER_TEMP/ios_build.log"
-          echo "===== last 80 lines ====="
-          tail -n 80 "$LOG" || true
-          echo "===== error lines ====="
-          grep -aiE "error:|fatal error|The following build commands failed|does not contain|not found|cannot|failed to|Invalid|requires" "$LOG" \
-            | tail -n 50 \
-            | while IFS= read -r line; do
-                line="${line//'%'/'%25'}"
-                line="${line//$'\r'/}"
-                printf '::error::%s\n' "$line"
-              done
+          echo "===== last 120 lines ====="
+          tail -n 120 "$LOG" || true
+          echo "===== emitting annotation ====="
+          python3 - "$LOG" <<'PY'
+          import sys
+          raw = open(sys.argv[1], 'rb').read().decode('utf-8', 'replace')
+          lines = raw.splitlines()[-250:]
+          msg = 'iOS build log tail:\n' + '\n'.join(lines)
+          msg = msg.replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          print('::error::' + msg)
+          PY
           exit 1
 
       - name: Package into unsigned .ipa
