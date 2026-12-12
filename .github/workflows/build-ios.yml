@@ -5,13 +5,11 @@ name: Build unsigned iOS IPA
 # installed on a device in Developer Mode.
 # iOS 16.0 deployment target -> runs on iPhone 12 (iOS 16) up to iPhone 18 Pro Max (iOS 27).
 
+# Manual-only helper: the main release workflow (release.yml) already builds and
+# publishes the unsigned IPA together with the APK on every push, so this one is
+# kept for on-demand builds/debugging only.
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
-    paths:
-      - 'flutterapp/**'
-      - '.github/workflows/build-ios.yml'
 
 permissions:
   contents: read
