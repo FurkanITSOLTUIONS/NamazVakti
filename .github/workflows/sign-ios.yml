@@ -1,0 +1,176 @@
+name: Sign iOS IPA
+
+# Experimental: produces a *signed* IPA on a macOS runner.
+# Requires a paid Apple Developer account and the repository secrets listed in
+# SIGNING.md. Without those secrets this workflow simply fails fast, it does not
+# affect the unsigned release pipeline.
+
+on:
+  workflow_dispatch:
+    inputs:
+      export_method:
+        description: Export method
+        type: choice
+        options:
+          - development
+          - ad-hoc
+          - app-store
+          - enterprise
+        default: development
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign-ios
+  cancel-in-progress: true
+
+jobs:
+  sign:
+    name: Archive and export signed IPA
+    runs-on: macos-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: flutterapp
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      CERT_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+      CERT_PASSWORD: ${{ secrets.P12_PASSWORD }}
+      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+      API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+      API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+      API_PRIVATE_KEY: ${{ secrets.APPSTORE_API_PRIVATE_KEY }}
+      EXPORT_METHOD: ${{ inputs.export_method }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check required secrets
+        run: |
+          set -euo pipefail
+          missing=0
+          for name in TEAM_ID CERT_BASE64 CERT_PASSWORD KEYCHAIN_PASSWORD API_KEY_ID API_ISSUER_ID API_PRIVATE_KEY; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing secret/env $name — see SIGNING.md"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      - name: Import signing certificate
+        run: |
+          set -euo pipefail
+          KEYCHAIN="$RUNNER_TEMP/app-signing.keychain-db"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          echo "$CERT_BASE64" | base64 -d > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -P "$CERT_PASSWORD" \
+            -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list \
+            -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" \
+            $(security list-keychains -d user | tr -d '"')
+
+      - name: Write App Store Connect API key
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/private_keys"
+          KEY="$RUNNER_TEMP/private_keys/AuthKey_${API_KEY_ID}.p8"
+          printf '%s' "$API_PRIVATE_KEY" > "$KEY"
+          # Accept secrets pasted with literal \n instead of real newlines.
+          if ! grep -q "BEGIN PRIVATE KEY" "$KEY"; then
+            python3 - "$KEY" <<'PY'
+          import sys
+          p = sys.argv[1]
+          s = open(p).read().replace('\\n', '\n')
+          open(p, 'w').write(s)
+          PY
+          fi
+
+      - name: Generate Flutter config
+        run: |
+          flutter config --no-enable-swift-package-manager
+          flutter precache --ios
+          flutter pub get
+          flutter build ios --release --config-only
+
+      - name: Archive (automatic signing)
+        run: |
+          set -euo pipefail
+          AUTH=( 
+            -allowProvisioningUpdates
+            -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${API_KEY_ID}.p8"
+            -authenticationKeyID "$API_KEY_ID"
+            -authenticationKeyIssuerID "$API_ISSUER_ID"
+          )
+          xcodebuild -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/Runner.xcarchive" \
+            "${AUTH[@]}" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            archive
+
+      - name: Export signed IPA
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>${EXPORT_METHOD}</string>
+            <key>teamID</key>
+            <string>${TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>stripSwiftSymbols</key>
+            <true/>
+            <key>compileBitcode</key>
+            <false/>
+            <key>destination</key>
+            <string>export</string>
+          </dict>
+          </plist>
+          PLIST
+          AUTH=(
+            -allowProvisioningUpdates
+            -authenticationKeyPath "$RUNNER_TEMP/private_keys/AuthKey_${API_KEY_ID}.p8"
+            -authenticationKeyID "$API_KEY_ID"
+            -authenticationKeyIssuerID "$API_ISSUER_ID"
+          )
+          xcodebuild -exportArchive \
+            -archivePath "$PWD/build/Runner.xcarchive" \
+            -exportPath "$PWD/build/ipa" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            "${AUTH[@]}"
+          ls -lh "$PWD/build/ipa"
+
+      - name: Rename and upload
+        run: |
+          set -euo pipefail
+          SRC=$(find build/ipa -maxdepth 1 -name '*.ipa' | head -n1)
+          test -n "$SRC" || { echo "::error::No IPA exported"; exit 1; }
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp "$SRC" "$GITHUB_WORKSPACE/dist/NamazVakti-signed.ipa"
+          ls -lh "$GITHUB_WORKSPACE/dist/NamazVakti-signed.ipa"
+
+      - name: Upload signed IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: NamazVakti-signed-ipa
+          path: dist/NamazVakti-signed.ipa
+          if-no-files-found: error

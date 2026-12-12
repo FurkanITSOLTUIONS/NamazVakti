@@ -26,8 +26,12 @@ The IPA is **not signed**. Use one of:
 - **SideStore / AltStore / Sideloadly** — newer iOS with a free Apple ID (3 apps, 7-day refresh) or a paid Apple Developer account.
 - **Xcode** — open `flutterapp/ios/Runner.xcworkspace` and run on a device.
 
+Full step-by-step guide, download links and troubleshooting: **[SIGNING.md](SIGNING.md)**.
+
 > iPhone 12 on iOS 16 → TrollStore. iOS 27 → paid account, or SideStore with a
 > second free Apple ID. See the release notes for a SideStore Anisette hint.
+> The widget needs App Groups, which requires TrollStore or a paid account; on a
+> free Apple ID the app installs but the widget may be a placeholder.
 
 ## Features
 
