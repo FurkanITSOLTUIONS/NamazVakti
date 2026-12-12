@@ -1,0 +1,180 @@
+name: Release (APK + iOS IPA)
+
+# Builds the Android APK and the unsigned iOS IPA, then publishes them as
+# downloadable assets on a GitHub Release (no login needed to download).
+# Trigger: push a tag like v1.0.0, or run manually from the Actions tab.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: flutterapp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      # compileSdk is 37; make sure it is present. If sdkmanager is unavailable
+      # or the id differs, Gradle's SDK auto-download handles it (licenses are
+      # already accepted on GitHub runners).
+      - name: Ensure Android SDK packages
+        run: |
+          set +e
+          yes | sdkmanager --licenses >/dev/null 2>&1
+          for pkg in "platforms;android-37" "platforms;android-37.0" "build-tools;37.0.0"; do
+            sdkmanager "$pkg" >/dev/null 2>&1 && echo "installed $pkg" || echo "skip $pkg"
+          done
+          sdkmanager --list_installed 2>/dev/null | grep -iE "platforms;android-3[67]" || true
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build APK (universal)
+        run: flutter build apk --release
+
+      - name: Collect APK
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/dist/NamazVakti.apk"
+          ls -lh "$GITHUB_WORKSPACE/dist/NamazVakti.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: dist/NamazVakti.apk
+          if-no-files-found: error
+
+  ios:
+    name: Build iOS IPA (unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: flutterapp
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+
+      - name: Force CocoaPods (disable Swift Package Manager)
+        run: flutter config --no-enable-swift-package-manager
+
+      - name: Download iOS engine artifacts
+        run: flutter precache --ios
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Verify iOS 16.0 deployment target
+        run: |
+          set -euo pipefail
+          grep -q "platform :ios, '16.0'" ios/Podfile
+          if grep -E "IPHONEOS_DEPLOYMENT_TARGET = " ios/Runner.xcodeproj/project.pbxproj | grep -v "16.0"; then
+            echo "::error::Found a deployment target other than 16.0"
+            exit 1
+          fi
+
+      - name: Build unsigned iOS app
+        run: flutter build ios --release --no-codesign
+
+      - name: Package into unsigned .ipa
+        run: |
+          set -euo pipefail
+          APP="build/ios/iphoneos/Runner.app"
+          test -d "$APP" || { echo "::error::Missing $APP"; exit 1; }
+          rm -rf Payload NamazVakti.ipa
+          mkdir -p Payload
+          cp -R "$APP" Payload/Runner.app
+          /usr/bin/zip -qry NamazVakti.ipa Payload
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp NamazVakti.ipa "$GITHUB_WORKSPACE/dist/NamazVakti.ipa"
+          ls -lh "$GITHUB_WORKSPACE/dist/NamazVakti.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa
+          path: dist/NamazVakti.ipa
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [android, ios]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Show files
+        run: ls -lh dist
+
+      - name: Resolve release tag
+        id: ver
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.event.inputs.version }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create release with APK + IPA
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Namaz Vakti ${{ steps.ver.outputs.tag }}
+          files: |
+            dist/NamazVakti.apk
+            dist/NamazVakti.ipa
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            **Android:** install `NamazVakti.apk` (allow "install unknown apps").
+            **iOS:** `NamazVakti.ipa` is unsigned. Sign it with TrollStore / SideStore / Sideloadly / Xcode.
+            iOS 16.0+ — runs on iPhone 12 (iOS 16) through iPhone 18 Pro Max (iOS 27).
+
+            iOS signing hint (iOS 27): SideStore → Settings → Anisette server = `SideStore (New)` (`https://new.ani.sidestore.io`) + LocalDevVPN connected.
