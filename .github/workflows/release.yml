@@ -1,25 +1,27 @@
 name: Release (APK + iOS IPA)
 
-# Builds the Android APK and the unsigned iOS IPA, then publishes them as
-# downloadable assets on a GitHub Release (no login needed to download).
-# Trigger: push a tag like v1.0.0, or run manually from the Actions tab.
+# Builds the Android APK and the unsigned iOS IPA, then publishes both as
+# downloadable assets on ONE rolling "latest" release. No version tags are
+# created: every run updates the same release in place.
+#
+# Triggers:
+#   - push to main that touches the Flutter app or this workflow
+#   - manual run from the Actions tab (Run workflow)
 
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Release tag (e.g. v1.0.0)'
-        required: true
-        default: 'v1.0.0'
+  push:
+    branches: [main]
+    paths:
+      - 'flutterapp/**'
+      - '.github/workflows/release.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+  group: release-latest
+  cancel-in-progress: true
 
 jobs:
   android:
@@ -138,7 +140,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish GitHub Release
+    name: Publish / update latest release
     needs: [android, ios]
     runs-on: ubuntu-latest
     permissions:
@@ -153,28 +155,37 @@ jobs:
       - name: Show files
         run: ls -lh dist
 
-      - name: Resolve release tag
-        id: ver
+      # One-time cleanup: remove the old version-tagged release so only the
+      # single rolling "latest" release remains. Safe to leave in place.
+      - name: Remove legacy versioned release/tag (v1.0.0)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${{ github.event.inputs.version }}" >> "$GITHUB_OUTPUT"
-          fi
+          set +e
+          for rid in $(gh api "repos/$REPO/releases?per_page=100" --jq '.[] | select(.tag_name=="v1.0.0") | .id'); do
+            gh api -X DELETE "repos/$REPO/releases/$rid" && echo "deleted old release $rid"
+          done
+          gh api -X DELETE "repos/$REPO/git/refs/tags/v1.0.0" >/dev/null 2>&1 && echo "deleted old tag v1.0.0"
 
-      - name: Create release with APK + IPA
+      - name: Publish / update latest release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.ver.outputs.tag }}
-          name: Namaz Vakti ${{ steps.ver.outputs.tag }}
+          tag_name: latest
+          name: Namaz Vakti — latest
+          make_latest: true
+          prerelease: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
           files: |
             dist/NamazVakti.apk
             dist/NamazVakti.ipa
-          fail_on_unmatched_files: true
-          generate_release_notes: true
           body: |
+            Always-latest build. Downloads are re-uploaded on every run (same links).
+
             **Android:** install `NamazVakti.apk` (allow "install unknown apps").
             **iOS:** `NamazVakti.ipa` is unsigned. Sign it with TrollStore / SideStore / Sideloadly / Xcode.
             iOS 16.0+ — runs on iPhone 12 (iOS 16) through iPhone 18 Pro Max (iOS 27).
 
-            iOS signing hint (iOS 27): SideStore → Settings → Anisette server = `SideStore (New)` (`https://new.ani.sidestore.io`) + LocalDevVPN connected.
+            iOS 27 signing hint: SideStore -> Settings -> Anisette server = `SideStore (New)`
+            (`https://new.ani.sidestore.io`) + LocalDevVPN connected.

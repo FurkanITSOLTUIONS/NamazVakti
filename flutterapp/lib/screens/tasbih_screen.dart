@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../main.dart';
 import '../services/strings.dart';
+import '../ui.dart';
 
 class TasbihScreen extends StatefulWidget {
   const TasbihScreen({super.key});
@@ -12,63 +14,81 @@ class TasbihScreen extends StatefulWidget {
 class _TasbihScreenState extends State<TasbihScreen> {
   late int _count = appStore.tasbihCount;
   late int _target = appStore.tasbihTarget;
+  bool _pressed = false;
 
   static const _presets = [33, 99, 100, 500, 1000];
+
+  int get _cycles => _target == 0 ? 0 : _count ~/ _target;
+  int get _inCycle => _target == 0 ? 0 : _count % _target;
 
   void _save() => appStore.setTasbih(_count, _target);
 
   void _tap() {
-    setState(() {
-      _count++;
-      if (_count >= _target) {
-        // Completed a cycle: keep counting; cycles shown separately.
-      }
-    });
-    _save();
-  }
-
-  void _reset() {
-    setState(() => _count = 0);
+    HapticFeedback.lightImpact();
+    setState(() => _count++);
     _save();
   }
 
   Future<void> _confirmReset() async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: Text(t('resetQ')),
+        content: Text(t('resetConfirm')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(t('cancel'))),
-          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(t('yes'))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(t('cancel'))),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(t('yes'))),
         ],
       ),
     );
-    if (ok == true) _reset();
+    if (ok == true) {
+      setState(() => _count = 0);
+      _save();
+    }
   }
 
   Future<void> _pickTarget() async {
     final ctrl = TextEditingController(text: '$_target');
     final res = await showDialog<int>(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: Text(t('setTarget')),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Wrap(spacing: 8, children: [
-            for (final p in _presets)
-              ActionChip(label: Text('$p'), onPressed: () => Navigator.pop(context, p)),
-          ]),
-          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(t('quickPresets'),
+                style: const TextStyle(color: Colors.grey)),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final p in _presets)
+                ActionChip(
+                    label: Text('$p'),
+                    onPressed: () => Navigator.pop(ctx, p)),
+            ],
+          ),
+          const SizedBox(height: 16),
           TextField(
             controller: ctrl,
             keyboardType: TextInputType.number,
-            decoration: InputDecoration(labelText: t('target')),
+            decoration: InputDecoration(
+              labelText: t('enterTarget'),
+              border: const OutlineInputBorder(),
+            ),
           ),
         ]),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(t('cancel'))),
           TextButton(
-            onPressed: () => Navigator.pop(context, int.tryParse(ctrl.text)),
-            child: const Text('OK'),
+              onPressed: () => Navigator.pop(ctx), child: Text(t('cancel'))),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, int.tryParse(ctrl.text)),
+            child: Text(t('confirm')),
           ),
         ],
       ),
@@ -81,55 +101,128 @@ class _TasbihScreenState extends State<TasbihScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cycles = _target == 0 ? 0 : _count ~/ _target;
-    final inCycle = _target == 0 ? 0 : _count % _target;
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: teal,
-        foregroundColor: Colors.white,
-        title: Text(t('tasbihTitle')),
-        actions: [
-          IconButton(icon: const Icon(Icons.flag), tooltip: t('setTarget'), onPressed: _pickTarget),
-          IconButton(icon: const Icon(Icons.restart_alt), tooltip: t('reset'), onPressed: _confirmReset),
-        ],
-      ),
-      body: Column(children: [
-        const SizedBox(height: 16),
-        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-          _stat(t('target'), '$_target'),
-          _stat(t('cycles'), '$cycles'),
-        ]),
-        const SizedBox(height: 16),
-        Expanded(
-          child: Center(
-            child: GestureDetector(
-              onTap: _tap,
-              child: Container(
-                width: 240,
-                height: 240,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: const LinearGradient(colors: [teal, Color(0xFF00695C)]),
-                  boxShadow: const [BoxShadow(blurRadius: 12, color: Colors.black26)],
+    final progress = _target == 0 ? 0.0 : _inCycle / _target;
+    return GradientBackground(
+      child: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: ScreenHeader(icon: Icons.grid_view, title: t('tasbihTitle')),
+          ),
+          const SizedBox(height: 16),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+            _stat(t('target'), '$_target'),
+            _stat(t('cycles'), '$_cycles'),
+          ]),
+          Expanded(
+            child: Center(
+              child: GestureDetector(
+                onTap: _tap,
+                onTapDown: (_) => setState(() => _pressed = true),
+                onTapUp: (_) => setState(() => _pressed = false),
+                onTapCancel: () => setState(() => _pressed = false),
+                child: AnimatedScale(
+                  scale: _pressed ? 0.95 : 1.0,
+                  duration: const Duration(milliseconds: 90),
+                  child: Container(
+                    width: 230,
+                    height: 230,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const RadialGradient(
+                        colors: [tealLight, teal, tealMid],
+                        stops: [0.0, 0.6, 1.0],
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Colors.black26,
+                          blurRadius: 18,
+                          offset: Offset(0, 8),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.touch_app,
+                            color: Colors.white.withValues(alpha: 0.85),
+                            size: 34),
+                        const SizedBox(height: 6),
+                        Text(
+                          '$_inCycle',
+                          style: const TextStyle(
+                            fontSize: 64,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            height: 1.0,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          t('tapToCount'),
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.9),
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text('$inCycle',
-                      style: const TextStyle(fontSize: 72, fontWeight: FontWeight.bold, color: gold)),
-                  Text('$_count', style: const TextStyle(color: Colors.white70)),
-                  const SizedBox(height: 6),
-                  Text(t('tapToCount'), style: const TextStyle(color: Colors.white)),
-                ]),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: 24),
-      ]),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: progress.clamp(0.0, 1.0),
+                minHeight: 8,
+                color: gold,
+                backgroundColor: Colors.white.withValues(alpha: 0.2),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.white,
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.5)),
+                ),
+                onPressed: _confirmReset,
+                icon: const Icon(Icons.restart_alt),
+                label: Text(t('reset')),
+              ),
+              const SizedBox(width: 12),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: gold,
+                  foregroundColor: tealDark,
+                ),
+                onPressed: _pickTarget,
+                icon: const Icon(Icons.flag),
+                label: Text(t('setTarget')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 28),
+        ]),
+      ),
     );
   }
 
   Widget _stat(String label, String value) => Column(children: [
-        Text(label, style: const TextStyle(color: Colors.grey)),
-        Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: teal)),
+        Text(label,
+            style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.75), fontSize: 12)),
+        const SizedBox(height: 2),
+        Text(value,
+            style: const TextStyle(
+                color: gold, fontSize: 22, fontWeight: FontWeight.bold)),
       ]);
 }

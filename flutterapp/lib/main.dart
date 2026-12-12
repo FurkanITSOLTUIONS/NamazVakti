@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'screens/home_shell.dart';
 import 'services/app_store.dart';
 import 'services/notifications.dart';
 import 'services/strings.dart' as s;
-
-const teal = Color(0xFF004D40);
-const gold = Color(0xFFFFD700);
+import 'ui.dart';
 
 late AppStore appStore;
 
@@ -14,6 +14,15 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   appStore = await AppStore.open();
   s.lang = appStore.lang;
+  await initializeDateFormatting('tr', null);
+  await initializeDateFormatting('en', null);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    statusBarBrightness: Brightness.dark,
+    systemNavigationBarColor: tealDark,
+    systemNavigationBarIconBrightness: Brightness.light,
+  ));
   await PrayerNotifier.init();
   runApp(const NamazVaktiApp());
 }
@@ -33,24 +42,111 @@ class NamazVaktiAppState extends State<NamazVaktiApp> {
   Widget build(BuildContext context) {
     final dark = appStore.darkMode;
     return MaterialApp(
-      title: 'Namaz Vakti',
+      title: s.t('appName'),
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(seedColor: teal, primary: teal, secondary: gold),
-        scaffoldBackgroundColor: const Color(0xFFF5F5F5),
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: teal,
-          brightness: Brightness.dark,
-          secondary: gold,
-        ),
-      ),
+      theme: _lightTheme(),
+      darkTheme: _darkTheme(),
       themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(textScaler: TextScaler.linear(appStore.uiScale)),
+          child: child!,
+        );
+      },
       home: HomeShell(key: ValueKey(s.lang)),
     );
   }
 }
+
+ThemeData _lightTheme() {
+  final scheme = ColorScheme.fromSeed(
+    seedColor: teal,
+    primary: teal,
+    secondary: gold,
+  ).copyWith(surface: Colors.white);
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    scaffoldBackgroundColor: offWhite,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      foregroundColor: Colors.white,
+      iconTheme: IconThemeData(color: Colors.white),
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+    ),
+    navigationBarTheme: _navTheme(),
+    switchTheme: _switchTheme(),
+    sliderTheme: _sliderTheme(),
+  );
+}
+
+ThemeData _darkTheme() {
+  return ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: const ColorScheme.dark(
+      primary: gold,
+      onPrimary: tealDark,
+      secondary: tealLight,
+      onSecondary: tealDark,
+      tertiary: goldDark,
+      onTertiary: tealDark,
+      surface: teal,
+      onSurface: Colors.white,
+      error: errorRed,
+      onError: Colors.white,
+    ),
+    scaffoldBackgroundColor: tealDark,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      foregroundColor: Colors.white,
+      iconTheme: IconThemeData(color: Colors.white),
+      systemOverlayStyle: SystemUiOverlayStyle.light,
+    ),
+    navigationBarTheme: _navTheme(),
+    switchTheme: _switchTheme(),
+    sliderTheme: _sliderTheme(),
+  );
+}
+
+NavigationBarThemeData _navTheme() => NavigationBarThemeData(
+      backgroundColor: tealDark,
+      indicatorColor: gold,
+      height: 72,
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: selected ? gold : Colors.white.withValues(alpha: 0.7),
+        );
+      }),
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return IconThemeData(
+          color: selected ? tealDark : Colors.white.withValues(alpha: 0.7),
+        );
+      }),
+    );
+
+SwitchThemeData _switchTheme() => SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected) ? gold : null,
+      ),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? gold.withValues(alpha: 0.5)
+            : null,
+      ),
+    );
+
+SliderThemeData _sliderTheme() => SliderThemeData(
+      activeTrackColor: gold,
+      thumbColor: gold,
+      inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
+      overlayColor: gold.withValues(alpha: 0.2),
+    );

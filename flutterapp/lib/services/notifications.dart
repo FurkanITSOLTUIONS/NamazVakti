@@ -11,7 +11,8 @@ import 'strings.dart';
 /// iOS allows max 64 pending local notifications, so we keep it bounded.
 class PrayerNotifier {
   static final _plugin = FlutterLocalNotificationsPlugin();
-  static const _channelId = 'prayer_times';
+  static const _channelDefault = 'prayer_times';
+  static const _channelAdhan = 'prayer_times_adhan';
   static const _maxDays = 7;
 
   static Future<void> init() async {
@@ -45,12 +46,32 @@ class PrayerNotifier {
 
   static Future<void> cancelAll() => _plugin.cancelAll();
 
-  static Future<void> scheduleDays(List<DayTimes> days) async {
+  static NotificationDetails _details({
+    required bool vibration,
+    bool adhan = false,
+  }) =>
+      NotificationDetails(
+        android: AndroidNotificationDetails(
+          adhan ? _channelAdhan : _channelDefault,
+          adhan ? 'Prayer Adhan' : 'Prayer Times',
+          channelDescription: 'Prayer time alerts',
+          importance: Importance.high,
+          priority: Priority.high,
+          enableVibration: vibration,
+          sound: adhan ? const RawResourceAndroidNotificationSound('adhan') : null,
+        ),
+        iOS: const DarwinNotificationDetails(presentSound: true, presentAlert: true),
+      );
+
+  static Future<void> scheduleDays(
+    List<DayTimes> days, {
+    bool vibration = true,
+    bool Function(String prayer)? useAdhan,
+  }) async {
     await cancelAll();
     final now = tz.TZDateTime.now(tz.local);
     var id = 1000;
-    final take = days.take(_maxDays);
-    for (final d in take) {
+    for (final d in days.take(_maxDays)) {
       final parts = d.miladi.split('.');
       if (parts.length != 3) continue;
       final day = int.parse(parts[0]);
@@ -81,20 +102,28 @@ class PrayerNotifier {
           title: t(key),
           body: '${t(key)} · $time',
           scheduledDate: at,
-          notificationDetails: const NotificationDetails(
-            android: AndroidNotificationDetails(
-              _channelId,
-              'Prayer Times',
-              channelDescription: 'Prayer time alerts',
-              importance: Importance.high,
-              priority: Priority.high,
-              enableVibration: true,
-            ),
-            iOS: DarwinNotificationDetails(presentSound: true),
+          notificationDetails: _details(
+            vibration: vibration,
+            adhan: useAdhan?.call(key) ?? false,
           ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         );
       }
     }
+  }
+
+  /// Fires an immediate notification (used by the "Test Notification" row).
+  static Future<void> showTest(
+    String title,
+    String body, {
+    bool vibration = true,
+    bool adhan = false,
+  }) {
+    return _plugin.show(
+      id: 999,
+      title: title,
+      body: body,
+      notificationDetails: _details(vibration: vibration, adhan: adhan),
+    );
   }
 }

@@ -20,7 +20,8 @@ class AppStore {
   AppStore._(this._p);
   final SharedPreferences _p;
 
-  static Future<AppStore> open() async => AppStore._(await SharedPreferences.getInstance());
+  static Future<AppStore> open() async =>
+      AppStore._(await SharedPreferences.getInstance());
 
   String get lang => _p.getString('lang') ?? 'tr';
   Future<void> setLang(String v) => _p.setString('lang', v);
@@ -30,6 +31,40 @@ class AppStore {
 
   bool get notifications => _p.getBool('notif') ?? true;
   Future<void> setNotifications(bool v) => _p.setBool('notif', v);
+
+  bool get vibration => _p.getBool('vibration') ?? true;
+  Future<void> setVibration(bool v) => _p.setBool('vibration', v);
+
+  bool get use24h => _p.getBool('use_24h') ?? true;
+  Future<void> setUse24h(bool v) => _p.setBool('use_24h', v);
+
+  /// Formats an "HH:mm" string according to the 12/24h preference.
+  String formatHm(String hhmm, {bool? force24}) {
+    final p = hhmm.split(':');
+    if (p.length < 2) return hhmm;
+    final h = int.tryParse(p[0]);
+    final m = p[1];
+    if (h == null) return hhmm;
+    final is24 = force24 ?? use24h;
+    if (is24) return '${h.toString().padLeft(2, '0')}:$m';
+    final h12 = h % 12 == 0 ? 12 : h % 12;
+    return '$h12:$m ${h < 12 ? 'AM' : 'PM'}';
+  }
+
+  double get uiScale => _p.getDouble('ui_scale') ?? 1.0;
+  Future<void> setUiScale(double v) =>
+      _p.setDouble('ui_scale', v.clamp(0.8, 1.3));
+
+  String get apiSource => _p.getString('api_source') ?? 'diyanet';
+  Future<void> setApiSource(String v) => _p.setString('api_source', v);
+
+  int get calculationMethod => _p.getInt('calc_method') ?? 13;
+  Future<void> setCalculationMethod(int v) => _p.setInt('calc_method', v);
+
+  String adhanFor(String prayer) =>
+      _p.getString('adhan_$prayer') ?? 'default';
+  Future<void> setAdhanFor(String prayer, String value) =>
+      _p.setString('adhan_$prayer', value);
 
   int get tasbihCount => _p.getInt('tasbih_count') ?? 0;
   int get tasbihTarget => _p.getInt('tasbih_target') ?? 33;

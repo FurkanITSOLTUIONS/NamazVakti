@@ -1,14 +1,13 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../main.dart';
-import '../services/app_store.dart';
 import '../services/notifications.dart';
 import '../services/strings.dart';
-import 'place_picker_screen.dart';
-import '../services/ezanvakti_api.dart';
-import '../services/location_resolver.dart';
-import '../services/prayer_service.dart';
+import '../ui.dart';
+
+const _appVersion = '1.0.0';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -17,114 +16,442 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  final _api = EzanVaktiApi();
+  final _player = AudioPlayer();
+  bool _playing = false;
 
-  void _refresh() => setState(() {});
+  static const _prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  static const _methods = <(int, String)>[
+    (13, 'methodDiyanet'),
+    (3, 'methodMwl'),
+    (5, 'methodEgypt'),
+    (4, 'methodMakkah'),
+    (1, 'methodKarachi'),
+    (7, 'methodTehran'),
+  ];
 
-  Future<void> _setLang(String v) async {
-    await appStore.setLang(v);
-    lang = v;
-    if (!mounted) return;
-    NamazVaktiApp.rebuild(context);
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
   }
 
-  Future<void> _toggleNotifications(bool v) async {
-    await appStore.setNotifications(v);
-    if (v) {
-      await PrayerNotifier.requestPermissions();
-    } else {
-      await PrayerNotifier.cancelAll();
+  void _rebuildApp() => NamazVaktiApp.rebuild(context);
+
+  Future<void> _setLang(String code) async {
+    await appStore.setLang(code);
+    lang = code;
+    if (mounted) _rebuildApp();
+  }
+
+  Future<void> _playAdhan() async {
+    if (_playing) {
+      await _player.stop();
+      setState(() => _playing = false);
+      return;
     }
-    _refresh();
-  }
-
-  Future<void> _pickLocation() async {
-    final picked = await Navigator.of(context).push<ResolvedLocation>(
-      MaterialPageRoute(builder: (_) => PlacePickerScreen(source: _api)),
-    );
-    if (picked == null) return;
-    await PrayerService(appStore).useManual(picked);
-    _refresh();
+    setState(() => _playing = true);
+    try {
+      await _player.play(AssetSource('audio/adhan.mp3'));
+      _player.onPlayerComplete.first.then((_) {
+        if (mounted) setState(() => _playing = false);
+      });
+    } catch (_) {
+      if (mounted) setState(() => _playing = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final loc = appStore.location;
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: teal,
-        foregroundColor: Colors.white,
-        title: Text(t('settings')),
+    return GradientBackground(
+      child: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+          children: [
+            ScreenHeader(icon: Icons.settings, title: t('settings')),
+            const SizedBox(height: 8),
+
+            SectionHeader(t('notificationsTitle')),
+            _card([
+              _SwitchRow(
+                icon: Icons.notifications_active,
+                title: t('prayerNotifications'),
+                subtitle: t('prayerNotificationsDesc'),
+                value: appStore.notifications,
+                onChanged: (v) async {
+                  await appStore.setNotifications(v);
+                  if (v) await PrayerNotifier.requestPermissions();
+                  setState(() {});
+                },
+              ),
+              if (appStore.notifications)
+                _SwitchRow(
+                  icon: Icons.vibration,
+                  title: t('vibration'),
+                  subtitle: t('vibrationDesc'),
+                  value: appStore.vibration,
+                  onChanged: (v) async {
+                    await appStore.setVibration(v);
+                    setState(() {});
+                  },
+                ),
+            ]),
+
+            SectionHeader(t('adhanSound')),
+            _card([
+              for (final p in _prayers)
+                _NavRow(
+                  icon: Icons.music_note,
+                  title: t('soundSelection${p[0].toUpperCase()}${p.substring(1)}'),
+                  trailing: _soundLabel(appStore.adhanFor(p)),
+                  onTap: () => _pickSound(p),
+                ),
+              _NavRow(
+                icon: _playing ? Icons.stop : Icons.play_arrow,
+                title: t('playSound'),
+                onTap: _playAdhan,
+              ),
+              _NavRow(
+                icon: Icons.notifications_active_outlined,
+                title: t('testNotification'),
+                subtitle: t('testNotificationDesc'),
+                onTap: _testNotification,
+              ),
+            ]),
+
+            SectionHeader(t('prayerSettings')),
+            _card([
+              _NavRow(
+                icon: Icons.cloud,
+                title: t('apiSource'),
+                trailing: appStore.apiSource == 'aladhan'
+                    ? t('sourceAladhan')
+                    : t('sourceDiyanet'),
+                onTap: _pickApiSource,
+              ),
+              _NavRow(
+                icon: Icons.calculate,
+                title: t('calculationMethod'),
+                trailing: t(_methods
+                        .firstWhere((m) => m.$1 == appStore.calculationMethod,
+                            orElse: () => _methods.first)
+                        .$2),
+                onTap: _pickMethod,
+              ),
+            ]),
+
+            SectionHeader(t('appearance')),
+            _card([
+              _SwitchRow(
+                icon: Icons.dark_mode,
+                title: t('darkMode'),
+                subtitle: t('darkModeDesc'),
+                value: appStore.darkMode,
+                onChanged: (v) async {
+                  await appStore.setDarkMode(v);
+                  setState(() {});
+                  _rebuildApp();
+                },
+              ),
+              _SwitchRow(
+                icon: Icons.schedule,
+                title: t('timeFormat'),
+                subtitle: appStore.use24h ? t('time24h') : t('time12h'),
+                value: appStore.use24h,
+                onChanged: (v) async {
+                  await appStore.setUse24h(v);
+                  setState(() {});
+                },
+              ),
+              _NavRow(
+                icon: Icons.language,
+                title: t('language'),
+                trailing: appLanguages
+                    .firstWhere((l) => l.$1 == appStore.lang,
+                        orElse: () => appLanguages.first)
+                    .$2,
+                onTap: _pickLanguage,
+              ),
+            ]),
+
+            SectionHeader(t('uiScale')),
+            GlassCard(
+              child: Column(children: [
+                Row(children: [
+                  const Icon(Icons.format_size, color: gold),
+                  const SizedBox(width: 12),
+                  Text(
+                    t('uiScale'),
+                    style: const TextStyle(color: Colors.white, fontSize: 15),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${(appStore.uiScale * 100).round()}%',
+                    style: const TextStyle(color: Colors.white70),
+                  ),
+                ]),
+                Slider(
+                  value: appStore.uiScale,
+                  min: 0.8,
+                  max: 1.3,
+                  divisions: 10,
+                  activeColor: gold,
+                  onChanged: (v) {
+                    appStore.setUiScale(v);
+                    setState(() {});
+                    _rebuildApp();
+                  },
+                ),
+              ]),
+            ),
+
+            SectionHeader(t('about')),
+            _card([
+              _NavRow(
+                icon: Icons.star,
+                title: t('rateApp'),
+                subtitle: t('rateAppDesc'),
+                onTap: _showNotAvailable,
+              ),
+              _NavRow(
+                icon: Icons.share,
+                title: t('shareApp'),
+                subtitle: t('shareAppDesc'),
+                onTap: () => SharePlus.instance.share(ShareParams(
+                      text:
+                          '${t('shareText')}\nhttps://github.com/FurkanITSOLTUIONS/NamazVakti',
+                    )),
+              ),
+              _NavRow(
+                icon: Icons.privacy_tip,
+                title: t('privacyPolicy'),
+                onTap: _showNotAvailable,
+              ),
+              _NavRow(
+                icon: Icons.info_outline,
+                title: t('aboutApp'),
+                subtitle: t('aboutAppDesc'),
+                trailing: 'v$_appVersion',
+                onTap: _showAbout,
+              ),
+            ]),
+          ],
+        ),
       ),
-      body: ListView(children: [
-        _section(t('appearance')),
-        SwitchListTile(
-          title: Text(t('darkMode')),
-          value: appStore.darkMode,
-          onChanged: (v) async {
-            await appStore.setDarkMode(v);
-            if (!context.mounted) return;
-            NamazVaktiApp.rebuild(context);
-          },
-        ),
-        ListTile(
-          title: Text(t('language')),
-          trailing: SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'tr', label: Text('TR')),
-              ButtonSegment(value: 'en', label: Text('EN')),
-            ],
-            selected: {lang},
-            onSelectionChanged: (v) => _setLang(v.first),
-          ),
-        ),
-        _section(t('notifications')),
-        SwitchListTile(
-          title: Text(t('notifications')),
-          subtitle: Text(t('notificationsDesc')),
-          value: appStore.notifications,
-          onChanged: _toggleNotifications,
-        ),
-        _section(t('location')),
-        SwitchListTile(
-          title: Text(t('useGps')),
-          value: loc.useGps,
-          onChanged: (v) async {
-            await appStore.saveLocation(SavedLocation(
-              useGps: v,
-              locationId: loc.locationId,
-              label: loc.label,
-              city: loc.city,
-              country: loc.country,
-            ));
-            _refresh();
-          },
-        ),
-        ListTile(
-          leading: const Icon(Icons.place),
-          title: Text(t('changeLocation')),
-          subtitle: Text(loc.label ?? '-'),
-          onTap: _pickLocation,
-        ),
-        _section(t('about')),
-        ListTile(
-          leading: const Icon(Icons.share),
-          title: Text(t('shareApp')),
-          subtitle: Text(t('shareText')),
-          onTap: () => SharePlus.instance.share(ShareParams(text: t('shareText'))),
-        ),
-        const ListTile(
-          leading: Icon(Icons.info_outline),
-          title: Text('Namaz Vakti'),
-          subtitle: Text('Version 1.1.0'),
-        ),
-      ]),
     );
   }
 
-  Widget _section(String title) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 6),
-        child: Text(title,
-            style: const TextStyle(color: teal, fontWeight: FontWeight.bold, fontSize: 14)),
+  Widget _card(List<Widget> children) => GlassCard(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(children: children),
       );
+
+  String _soundLabel(String value) {
+    return value == 'adhan' ? t('adhanSound') : t('soundDefault');
+  }
+
+  void _showNotAvailable() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(t('notAvailable'))),
+    );
+  }
+
+  Future<void> _showAbout() {
+    return showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('aboutApp')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('${t('appName')} v$_appVersion'),
+            const SizedBox(height: 8),
+            Text(t('appName')),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('close'))),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _pickSound(String prayer) async {
+    final current = appStore.adhanFor(prayer);
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(t('adhanSound')),
+        children: [
+          RadioListTile<String>(
+            value: 'default',
+            groupValue: current,
+            title: Text(t('soundDefault')),
+            onChanged: (v) => Navigator.pop(ctx, v),
+          ),
+          RadioListTile<String>(
+            value: 'adhan',
+            groupValue: current,
+            title: Text(t('soundNasip${prayer[0].toUpperCase()}${prayer.substring(1)}')),
+            onChanged: (v) => Navigator.pop(ctx, v),
+          ),
+        ],
+      ),
+    );
+    if (chosen != null) {
+      await appStore.setAdhanFor(prayer, chosen);
+      setState(() {});
+    }
+  }
+
+  Future<void> _testNotification() async {
+    final prayer = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(t('testDialogTitle')),
+        children: [
+          for (final p in _prayers)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, p),
+              child: Text(t(p)),
+            ),
+        ],
+      ),
+    );
+    if (prayer == null) return;
+    await PrayerNotifier.showTest(
+      t('testNotification'),
+      '${t(prayer)} · ${t('testNotificationDesc')}',
+      vibration: appStore.vibration,
+      adhan: appStore.adhanFor(prayer) != 'default',
+    );
+  }
+
+  Future<void> _pickApiSource() async {
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(t('apiSource')),
+        children: [
+          RadioListTile<String>(
+            value: 'diyanet',
+            groupValue: appStore.apiSource,
+            title: Text(t('sourceDiyanet')),
+            onChanged: (v) => Navigator.pop(ctx, v),
+          ),
+          RadioListTile<String>(
+            value: 'aladhan',
+            groupValue: appStore.apiSource,
+            title: Text(t('sourceAladhan')),
+            onChanged: (v) => Navigator.pop(ctx, v),
+          ),
+        ],
+      ),
+    );
+    if (chosen != null) {
+      await appStore.setApiSource(chosen);
+      setState(() {});
+    }
+  }
+
+  Future<void> _pickMethod() async {
+    final chosen = await showDialog<int>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(t('calculationMethod')),
+        children: [
+          for (final m in _methods)
+            RadioListTile<int>(
+              value: m.$1,
+              groupValue: appStore.calculationMethod,
+              title: Text(t(m.$2)),
+              onChanged: (v) => Navigator.pop(ctx, v),
+            ),
+        ],
+      ),
+    );
+    if (chosen != null) {
+      await appStore.setCalculationMethod(chosen);
+      setState(() {});
+    }
+  }
+
+  Future<void> _pickLanguage() async {
+    final chosen = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: Text(t('selectLanguage')),
+        children: [
+          for (final l in appLanguages)
+            RadioListTile<String>(
+              value: l.$1,
+              groupValue: appStore.lang,
+              title: Text(l.$2),
+              onChanged: (v) => Navigator.pop(ctx, v),
+            ),
+        ],
+      ),
+    );
+    if (chosen != null) await _setLang(chosen);
+  }
+}
+
+class _SwitchRow extends StatelessWidget {
+  const _SwitchRow({
+    required this.icon,
+    required this.title,
+    required this.value,
+    required this.onChanged,
+    this.subtitle,
+  });
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      secondary: Icon(icon, color: gold),
+      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15)),
+      subtitle: subtitle == null
+          ? null
+          : Text(subtitle!, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+      value: value,
+      activeThumbColor: gold,
+      onChanged: onChanged,
+    );
+  }
+}
+
+class _NavRow extends StatelessWidget {
+  const _NavRow({
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.trailing,
+    this.onTap,
+  });
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final String? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: Icon(icon, color: gold),
+      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15)),
+      subtitle: subtitle == null
+          ? null
+          : Text(subtitle!, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+      trailing: trailing == null
+          ? const Icon(Icons.chevron_right, color: Colors.white38)
+          : Text(trailing!, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+      onTap: onTap,
+    );
+  }
 }

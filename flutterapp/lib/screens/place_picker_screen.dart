@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../main.dart';
 import '../services/ezanvakti_api.dart';
 import '../services/location_resolver.dart';
 import '../services/strings.dart';
+import '../ui.dart';
 
 /// Manual picker: country -> province (il) -> district (ilçe).
 /// Pops with a [ResolvedLocation] when the user finishes.
@@ -117,44 +117,66 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: teal,
-          foregroundColor: Colors.white,
-          leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: _back),
-          title: Text(title),
-        ),
-        body: Column(children: [
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: t('search'),
-                border: const OutlineInputBorder(),
-              ),
-              onChanged: (v) => setState(() => _query = v),
-            ),
+      child: GradientBackground(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            foregroundColor: Colors.white,
+            centerTitle: true,
+            leading:
+                IconButton(icon: const Icon(Icons.arrow_back), onPressed: _back),
+            title: Text(title),
           ),
-          if (_loading) const LinearProgressIndicator(),
-          if (_error != null)
+          body: Column(children: [
             Padding(
               padding: const EdgeInsets.all(12),
-              child: Text(_error!, style: const TextStyle(color: Colors.red)),
+              child: TextField(
+                style: const TextStyle(color: textPrimary),
+                decoration: InputDecoration(
+                  isDense: true,
+                  prefixIcon: const Icon(Icons.search, color: teal),
+                  hintText: t('search'),
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                onChanged: (v) => setState(() => _query = v),
+              ),
             ),
-          Expanded(
-            child: ListView.builder(
-              itemCount: filtered.length,
-              itemBuilder: (_, i) {
-                final p = filtered[i];
-                return ListTile(
-                  title: Text(titleCase(p.name)),
-                  onTap: _loading ? null : () => _select(p),
-                );
-              },
+            if (_loading)
+              const LinearProgressIndicator(
+                color: gold,
+                backgroundColor: Colors.transparent,
+              ),
+            if (_error != null)
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text(_error!,
+                    style: const TextStyle(color: Color(0xFFFFCDD2))),
+              ),
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.only(bottom: 24),
+                itemCount: filtered.length,
+                itemBuilder: (_, i) {
+                  final p = filtered[i];
+                  return ListTile(
+                    title: Text(
+                      titleCase(p.name),
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                    trailing: const Icon(Icons.chevron_right, color: gold),
+                    onTap: _loading ? null : () => _select(p),
+                  );
+                },
+              ),
             ),
-          ),
-        ]),
+          ]),
+        ),
       ),
     );
   }
