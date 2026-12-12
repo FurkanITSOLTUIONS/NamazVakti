@@ -225,6 +225,7 @@ jobs:
             gh api -X DELETE "repos/$REPO/releases/$rid" && echo "deleted old release $rid"
           done
           gh api -X DELETE "repos/$REPO/git/refs/tags/v1.0.0" >/dev/null 2>&1 && echo "deleted old tag v1.0.0"
+          exit 0
 
       - name: Publish / update latest release
         uses: softprops/action-gh-release@v2
