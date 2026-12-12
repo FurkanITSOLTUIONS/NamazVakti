@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../services/strings.dart';
-import '../ui.dart';
-import 'prayer_times_screen.dart';
-import 'qibla_screen.dart';
-import 'settings_screen.dart';
-import 'tasbih_screen.dart';
+import 'package:namaz_vakti/core/strings.dart';
+import 'package:namaz_vakti/core/ui.dart';
+import 'package:namaz_vakti/features/prayer/prayer_times_screen.dart';
+import 'package:namaz_vakti/features/qibla/qibla_screen.dart';
+import 'package:namaz_vakti/features/settings/settings_screen.dart';
+import 'package:namaz_vakti/features/tasbih/tasbih_screen.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -41,7 +41,8 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  NavigationDestination _dest(IconData icon, String key) => NavigationDestination(
+  NavigationDestination _dest(IconData icon, String key) =>
+      NavigationDestination(
         icon: Icon(icon, color: Colors.white.withValues(alpha: 0.7)),
         selectedIcon: Icon(icon, color: tealDark),
         label: t(key),

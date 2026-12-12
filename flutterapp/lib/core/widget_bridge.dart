@@ -2,9 +2,6 @@ import 'dart:convert';
 
 import 'package:home_widget/home_widget.dart';
 
-/// Bridges prayer data to the iOS WidgetKit extension through the shared
-/// App Group container. Failures are swallowed (e.g. unsigned sideloads where
-/// the App Group entitlement is unavailable).
 class WidgetBridge {
   static const _appGroupId = 'group.com.furkan.namazVakti';
   static const _kind = 'NamazVaktiWidget';
@@ -24,8 +21,6 @@ class WidgetBridge {
         DateTime.now().millisecondsSinceEpoch ~/ 1000,
       );
       await HomeWidget.updateWidget(iOSName: _kind);
-    } catch (_) {
-      // Widget data is best-effort only.
-    }
+    } catch (_) {}
   }
 }

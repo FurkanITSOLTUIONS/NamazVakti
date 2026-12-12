@@ -1,28 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 
-import 'screens/home_shell.dart';
-import 'services/app_store.dart';
-import 'services/notifications.dart';
-import 'services/strings.dart' as s;
-import 'ui.dart';
+import 'package:namaz_vakti/features/home/home_shell.dart';
+import 'package:namaz_vakti/core/app_store.dart';
+import 'package:namaz_vakti/data/notifications.dart';
+import 'package:namaz_vakti/core/strings.dart' as s;
+import 'package:namaz_vakti/core/ui.dart';
 
 late AppStore appStore;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   appStore = await AppStore.open();
-  s.lang = appStore.lang;
-  await initializeDateFormatting('tr', null);
-  await initializeDateFormatting('en', null);
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-    statusBarBrightness: Brightness.dark,
-    systemNavigationBarColor: tealDark,
-    systemNavigationBarIconBrightness: Brightness.light,
-  ));
+  final deviceLanguage =
+      WidgetsBinding.instance.platformDispatcher.locale.languageCode;
+  final savedLanguage = appStore.savedLang;
+  final language =
+      savedLanguage ??
+      (s.appLanguages.any((entry) => entry.$1 == deviceLanguage)
+          ? deviceLanguage
+          : 'tr');
+  if (savedLanguage == null) {
+    await appStore.setLang(language);
+  }
+  s.lang = language;
+  for (final entry in s.appLanguages) {
+    await initializeDateFormatting(entry.$1, null);
+  }
+  Intl.defaultLocale = language;
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+      systemNavigationBarColor: tealDark,
+      systemNavigationBarIconBrightness: Brightness.light,
+    ),
+  );
   await PrayerNotifier.init();
   runApp(const NamazVaktiApp());
 }
@@ -114,39 +130,39 @@ ThemeData _darkTheme() {
 }
 
 NavigationBarThemeData _navTheme() => NavigationBarThemeData(
-      backgroundColor: tealDark,
-      indicatorColor: gold,
-      height: 72,
-      labelTextStyle: WidgetStateProperty.resolveWith((states) {
-        final selected = states.contains(WidgetState.selected);
-        return TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: selected ? gold : Colors.white.withValues(alpha: 0.7),
-        );
-      }),
-      iconTheme: WidgetStateProperty.resolveWith((states) {
-        final selected = states.contains(WidgetState.selected);
-        return IconThemeData(
-          color: selected ? tealDark : Colors.white.withValues(alpha: 0.7),
-        );
-      }),
+  backgroundColor: tealDark,
+  indicatorColor: gold,
+  height: 72,
+  labelTextStyle: WidgetStateProperty.resolveWith((states) {
+    final selected = states.contains(WidgetState.selected);
+    return TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      color: selected ? gold : Colors.white.withValues(alpha: 0.7),
     );
+  }),
+  iconTheme: WidgetStateProperty.resolveWith((states) {
+    final selected = states.contains(WidgetState.selected);
+    return IconThemeData(
+      color: selected ? tealDark : Colors.white.withValues(alpha: 0.7),
+    );
+  }),
+);
 
 SwitchThemeData _switchTheme() => SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? gold : null,
-      ),
-      trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? gold.withValues(alpha: 0.5)
-            : null,
-      ),
-    );
+  thumbColor: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.selected) ? gold : null,
+  ),
+  trackColor: WidgetStateProperty.resolveWith(
+    (states) => states.contains(WidgetState.selected)
+        ? gold.withValues(alpha: 0.5)
+        : null,
+  ),
+);
 
 SliderThemeData _sliderTheme() => SliderThemeData(
-      activeTrackColor: gold,
-      thumbColor: gold,
-      inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
-      overlayColor: gold.withValues(alpha: 0.2),
-    );
+  activeTrackColor: gold,
+  thumbColor: gold,
+  inactiveTrackColor: Colors.white.withValues(alpha: 0.3),
+  overlayColor: gold.withValues(alpha: 0.2),
+);

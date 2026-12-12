@@ -5,19 +5,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
 
-import '../services/strings.dart';
-import '../ui.dart';
+import 'package:namaz_vakti/core/strings.dart';
+import 'package:namaz_vakti/core/ui.dart';
 
 const _kaabaLat = 21.4225;
 const _kaabaLon = 39.8262;
 
-/// Great-circle initial bearing from (lat, lon) to the Kaaba, in degrees 0..360.
 double qiblaBearing(double lat, double lon) {
   final phi1 = lat * math.pi / 180;
   final phi2 = _kaabaLat * math.pi / 180;
   final dLon = (_kaabaLon - lon) * math.pi / 180;
   final y = math.sin(dLon) * math.cos(phi2);
-  final x = math.cos(phi1) * math.sin(phi2) -
+  final x =
+      math.cos(phi1) * math.sin(phi2) -
       math.sin(phi1) * math.cos(phi2) * math.cos(dLon);
   return (math.atan2(y, x) * 180 / math.pi + 360) % 360;
 }
@@ -89,124 +89,139 @@ class _QiblaScreenState extends State<QiblaScreen> {
     final heading = _heading ?? 0;
     final qibla = _qibla;
     final aligned = qibla != null && (_qibla! - heading).abs() % 360 < 3;
-    final size = math.min(
-      MediaQuery.of(context).size.width - 64,
-      320.0,
-    );
+    final size = math.min(MediaQuery.of(context).size.width - 64, 320.0);
 
     return GradientBackground(
       child: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-          child: Column(children: [
-            ScreenHeader(icon: Icons.explore, title: t('qibla')),
-            const SizedBox(height: 20),
-            if (_status != null)
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Text(
-                  _status!,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white),
-                ),
-              ),
-            if (qibla != null) ...[
-              SizedBox(
-                width: size,
-                height: size,
-                child: Stack(alignment: Alignment.center, children: [
-                  Transform.rotate(
-                    angle: -heading * math.pi / 180,
-                    child: CustomPaint(
-                      size: Size(size, size),
-                      painter: _DialPainter(),
-                    ),
-                  ),
-                  Transform.rotate(
-                    angle: (qibla - heading) * math.pi / 180,
-                    child: CustomPaint(
-                      size: Size(size, size),
-                      painter: _NeedlePainter(aligned: aligned),
-                    ),
-                  ),
-                ]),
-              ),
+          child: Column(
+            children: [
+              ScreenHeader(icon: Icons.explore, title: t('qibla')),
               const SizedBox(height: 20),
-              GlassCard(
-                child: Column(children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+              if (_status != null)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    _status!,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+              if (qibla != null) ...[
+                SizedBox(
+                  width: size,
+                  height: size,
+                  child: Stack(
+                    alignment: Alignment.center,
                     children: [
-                      _info(
-                        t('currentDirection'),
-                        _heading == null
-                            ? '--'
-                            : '${heading.toStringAsFixed(1)}°',
+                      Transform.rotate(
+                        angle: -heading * math.pi / 180,
+                        child: CustomPaint(
+                          size: Size(size, size),
+                          painter: _DialPainter(),
+                        ),
                       ),
-                      Container(
-                        width: 1,
-                        height: 40,
-                        color: Colors.white.withValues(alpha: 0.2),
+                      Transform.rotate(
+                        angle: (qibla - heading) * math.pi / 180,
+                        child: CustomPaint(
+                          size: Size(size, size),
+                          painter: _NeedlePainter(aligned: aligned),
+                        ),
                       ),
-                      _info(t('qiblaDirection'),
-                          '${qibla.toStringAsFixed(1)}°'),
                     ],
                   ),
-                  if (aligned) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      t('aligned'),
-                      style: const TextStyle(
-                        color: gold,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
+                ),
+                const SizedBox(height: 20),
+                GlassCard(
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          _info(
+                            t('currentDirection'),
+                            _heading == null
+                                ? '--'
+                                : '${heading.toStringAsFixed(1)}°',
+                          ),
+                          Container(
+                            width: 1,
+                            height: 40,
+                            color: Colors.white.withValues(alpha: 0.2),
+                          ),
+                          _info(
+                            t('qiblaDirection'),
+                            '${qibla.toStringAsFixed(1)}°',
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                ]),
-              ),
-              const SizedBox(height: 16),
-              Text(
-                _heading == null ? t('calibrating') : t('rotate'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.75),
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(height: 20),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: gold,
-                    foregroundColor: tealDark,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
+                      if (aligned) ...[
+                        const SizedBox(height: 12),
+                        Text(
+                          t('aligned'),
+                          style: const TextStyle(
+                            color: gold,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                  onPressed: _init,
-                  icon: const Icon(Icons.my_location),
-                  label: Text(t('enableLocation')),
                 ),
-              ),
+                const SizedBox(height: 16),
+                Text(
+                  _heading == null ? t('calibrating') : t('rotate'),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.75),
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: gold,
+                      foregroundColor: tealDark,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                    ),
+                    onPressed: _init,
+                    icon: const Icon(Icons.my_location),
+                    label: Text(t('enableLocation')),
+                  ),
+                ),
+              ],
             ],
-          ]),
+          ),
         ),
       ),
     );
   }
 
-  Widget _info(String label, String value) => Column(children: [
-        Text(label,
-            style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.8), fontSize: 12)),
-        const SizedBox(height: 4),
-        Text(value,
-            style: const TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold)),
-      ]);
+  Widget _info(String label, String value) => Column(
+    children: [
+      Text(
+        label,
+        style: TextStyle(
+          color: Colors.white.withValues(alpha: 0.8),
+          fontSize: 12,
+        ),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        value,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    ],
+  );
 }
 
 class _DialPainter extends CustomPainter {
@@ -281,7 +296,10 @@ class _NeedlePainter extends CustomPainter {
     final r = size.width / 2;
     final tip = c + Offset(0, -(r - 70));
 
-    final rect = Rect.fromPoints(Offset(c.dx - 3, tip.dy), Offset(c.dx + 3, c.dy));
+    final rect = Rect.fromPoints(
+      Offset(c.dx - 3, tip.dy),
+      Offset(c.dx + 3, c.dy),
+    );
     canvas.drawRect(
       rect,
       Paint()

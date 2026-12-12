@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Turk-Islamic palette (matches the original Jetpack Compose app).
 const teal = Color(0xFF009688);
 const tealDark = Color(0xFF004D40);
 const tealMid = Color(0xFF00796B);
@@ -19,10 +18,12 @@ const tealGradient = LinearGradient(
   colors: [teal, tealDark],
 );
 
-/// Full-screen turquoise -> deep-teal gradient with the optional faint
-/// geometric pattern used by the prayer-times screen.
 class GradientBackground extends StatelessWidget {
-  const GradientBackground({super.key, required this.child, this.pattern = false});
+  const GradientBackground({
+    super.key,
+    required this.child,
+    this.pattern = false,
+  });
   final Widget child;
   final bool pattern;
 
@@ -34,7 +35,9 @@ class GradientBackground extends StatelessWidget {
         children: [
           if (pattern)
             Positioned.fill(
-              child: IgnorePointer(child: CustomPaint(painter: _PatternPainter())),
+              child: IgnorePointer(
+                child: CustomPaint(painter: _PatternPainter()),
+              ),
             ),
           Positioned.fill(child: child),
         ],
@@ -70,7 +73,6 @@ class _PatternPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Translucent "glass" card used all over the original UI.
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -122,8 +124,6 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Centered icon+title header with a divider, as used by Qibla / Tasbih /
-/// Settings in the original app.
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({super.key, required this.icon, required this.title});
   final IconData icon;

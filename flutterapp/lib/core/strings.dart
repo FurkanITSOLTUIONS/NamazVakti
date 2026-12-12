@@ -1,9 +1,7 @@
-import 'translations_generated.dart';
+import 'package:namaz_vakti/core/localizations.dart';
 
-/// Small TR/EN string table. Turkish is the default language.
 String lang = 'tr';
 
-/// Languages shipped by the original app (see values-* resources).
 const appLanguages = [
   ('tr', 'Türkçe'),
   ('en', 'English'),
@@ -23,7 +21,7 @@ const _s = <String, Map<String, String>>{
   'loading': {'tr': 'Yükleniyor…', 'en': 'Loading…'},
   'loadingPrayerTimes': {
     'tr': 'Namaz vakitleri yükleniyor…',
-    'en': 'Loading prayer times…'
+    'en': 'Loading prayer times…',
   },
   'dailyWisdom': {'tr': 'Günün Özlü Sözü', 'en': 'Daily Wisdom'},
   'ramadanKareem': {'tr': 'Hayırlı Ramazanlar', 'en': 'Ramadan Kareem'},
@@ -39,11 +37,11 @@ const _s = <String, Map<String, String>>{
   'gettingLocation': {'tr': 'Konum alınıyor…', 'en': 'Getting location…'},
   'locationDenied': {
     'tr': 'Konum izni verilmedi. Ayarlardan konumu elle seçebilirsiniz.',
-    'en': 'Location permission denied. You can pick a location in Settings.'
+    'en': 'Location permission denied. You can pick a location in Settings.',
   },
   'locationNotFound': {
     'tr': 'Konum bulunamadı. Lütfen konumu elle seçin.',
-    'en': 'Location not found. Please pick it manually.'
+    'en': 'Location not found. Please pick it manually.',
   },
   'error': {'tr': 'Vakitler alınamadı', 'en': 'Could not load prayer times'},
   'retry': {'tr': 'Tekrar Dene', 'en': 'Retry'},
@@ -61,12 +59,15 @@ const _s = <String, Map<String, String>>{
   'perfectAlignment': {'tr': 'Mükemmel Hizalama', 'en': 'Perfect Alignment'},
   'rotate': {
     'tr': 'Gösterge Kuzey ile hizalanana kadar cihazınızı döndürün',
-    'en': 'Rotate your device until the indicator aligns with North'
+    'en': 'Rotate your device until the indicator aligns with North',
   },
-  'calibrating': {'tr': 'Pusula kalibre ediliyor…', 'en': 'Calibrating compass…'},
+  'calibrating': {
+    'tr': 'Pusula kalibre ediliyor…',
+    'en': 'Calibrating compass…',
+  },
   'noCompass': {
     'tr': 'Cihazınızda pusula sensörü bulunamadı.',
-    'en': 'No compass sensor found on your device.'
+    'en': 'No compass sensor found on your device.',
   },
   'enableLocation': {'tr': 'Konumu Etkinleştir', 'en': 'Enable Location'},
   'enableGps': {'tr': 'Lütfen GPS\'i etkinleştirin', 'en': 'Please enable GPS'},
@@ -80,7 +81,7 @@ const _s = <String, Map<String, String>>{
   'resetQ': {'tr': 'Sayacı Sıfırla?', 'en': 'Reset Count?'},
   'resetConfirm': {
     'tr': 'Sayacı sıfırlamak istediğinizden emin misiniz?',
-    'en': 'Are you sure you want to reset the counter?'
+    'en': 'Are you sure you want to reset the counter?',
   },
   'cancel': {'tr': 'İptal', 'en': 'Cancel'},
   'yes': {'tr': 'Evet', 'en': 'Yes'},
@@ -93,35 +94,41 @@ const _s = <String, Map<String, String>>{
   'close': {'tr': 'Kapat', 'en': 'Close'},
   'settings': {'tr': 'Ayarlar', 'en': 'Settings'},
   'notificationsTitle': {'tr': 'Bildirimler', 'en': 'Notifications'},
-  'prayerNotifications': {'tr': 'Namaz Bildirimleri', 'en': 'Prayer Notifications'},
+  'prayerNotifications': {
+    'tr': 'Namaz Bildirimleri',
+    'en': 'Prayer Notifications',
+  },
   'prayerNotificationsDesc': {
     'tr': 'Namaz vakitlerinden önce bildirim al',
-    'en': 'Receive notifications before prayer times'
+    'en': 'Receive notifications before prayer times',
   },
   'vibration': {'tr': 'Titreşim', 'en': 'Vibration'},
   'vibrationDesc': {
     'tr': 'Bildirim geldiğinde titret',
-    'en': 'Vibrate when notification arrives'
+    'en': 'Vibrate when notification arrives',
   },
   'adhanSound': {'tr': 'Ezan Sesi', 'en': 'Adhan Sound'},
   'adhanSoundDesc': {
     'tr': 'Namaz bildirimleri için ezan sesi seç',
-    'en': 'Choose adhan sound for prayer notifications'
+    'en': 'Choose adhan sound for prayer notifications',
   },
   'soundSelectionFajr': {'tr': 'Sabah Ezanı Sesi', 'en': 'Fajr Adhan Sound'},
   'soundSelectionDhuhr': {'tr': 'Öğle Ezanı Sesi', 'en': 'Dhuhr Adhan Sound'},
   'soundSelectionAsr': {'tr': 'İkindi Ezanı Sesi', 'en': 'Asr Adhan Sound'},
   'soundSelectionMaghrib': {
     'tr': 'Akşam Ezanı Sesi',
-    'en': 'Maghrib Adhan Sound'
+    'en': 'Maghrib Adhan Sound',
   },
   'soundSelectionIsha': {'tr': 'Yatsı Ezanı Sesi', 'en': 'Isha Adhan Sound'},
   'testNotification': {'tr': 'Test Bildirimi', 'en': 'Test Notification'},
   'testNotificationDesc': {
     'tr': 'Ezan sesini ve bildirimi test et',
-    'en': 'Test adhan sound and notification'
+    'en': 'Test adhan sound and notification',
   },
-  'testDialogTitle': {'tr': 'Hangi Vakit İçin Test?', 'en': 'Test Which Prayer?'},
+  'testDialogTitle': {
+    'tr': 'Hangi Vakit İçin Test?',
+    'en': 'Test Which Prayer?',
+  },
   'soundDefault': {'tr': 'Varsayılan', 'en': 'Default'},
   'soundNasipFajr': {'tr': 'Nasip - Sabah Makamı', 'en': 'Nasip - Fajr'},
   'soundNasipDhuhr': {'tr': 'Nasip - Öğle Makamı', 'en': 'Nasip - Dhuhr'},
@@ -133,9 +140,12 @@ const _s = <String, Map<String, String>>{
   'apiSource': {'tr': 'Namaz Vakti Kaynağı', 'en': 'Prayer Time Source'},
   'sourceDiyanet': {
     'tr': 'Diyanet İşleri Başkanlığı (Türkiye)',
-    'en': 'Diyanet (Turkey)'
+    'en': 'Diyanet (Turkey)',
   },
-  'sourceAladhan': {'tr': 'Aladhan API (Dünya Geneli)', 'en': 'Aladhan API (Global)'},
+  'sourceAladhan': {
+    'tr': 'Aladhan API (Dünya Geneli)',
+    'en': 'Aladhan API (Global)',
+  },
   'calculationMethod': {'tr': 'Hesaplama Yöntemi', 'en': 'Calculation Method'},
   'methodDiyanet': {'tr': 'Diyanet (Türkiye)', 'en': 'Diyanet (Turkey)'},
   'methodMwl': {'tr': 'Dünya İslam Birliği', 'en': 'Muslim World League'},
@@ -150,7 +160,7 @@ const _s = <String, Map<String, String>>{
   'selectLanguage': {'tr': 'Dil Seç', 'en': 'Select Language'},
   'languageDesc': {
     'tr': 'Dil değişikliği sonrası yeniden başlatma gerekli',
-    'en': 'Restart required after changing language'
+    'en': 'Restart required after changing language',
   },
   'uiScale': {'tr': 'Yazı Boyutu', 'en': 'UI Scale'},
   'about': {'tr': 'Hakkında', 'en': 'About'},
@@ -167,17 +177,24 @@ const _s = <String, Map<String, String>>{
   'today': {'tr': 'Bugün', 'en': 'Today'},
   'shareText': {
     'tr': 'Namaz Vakitleri uygulamasını dene.',
-    'en': 'Check out the Prayer Times app.'
+    'en': 'Check out the Prayer Times app.',
   },
   'notifOff': {'tr': 'Bildirimler kapalı', 'en': 'Notifications are off'},
   'notAvailable': {
     'tr': 'Bu sürümde kullanılamıyor',
-    'en': 'Not available in this version'
+    'en': 'Not available in this version',
   },
 };
 
-/// Keys added after the APK strings were generated (kept in six languages).
 const _extra2 = <String, Map<String, String>>{
+  'monthly': {
+    'tr': 'Aylık',
+    'en': 'Monthly',
+    'ar': 'شهري',
+    'de': 'Monatlich',
+    'fr': 'Mensuel',
+    'nl': 'Maandelijks',
+  },
   'timeFormat': {
     'tr': 'Saat Biçimi',
     'en': 'Time Format',
@@ -332,7 +349,6 @@ String hijriMonthName(int m) {
   return lang == 'tr' ? hijriMonthsTr[m - 1] : hijriMonthsEn[m - 1];
 }
 
-/// 31 daily wisdom lines from the original app.
 const dailyWisdomTr = [
   'Şükret; nimetler artar.',
   'Kalpler Allah\'ı anmakla huzur bulur.',
@@ -402,23 +418,18 @@ const dailyWisdomEn = [
 ];
 
 String dailyWisdomFor(int dayOfMonth) {
-  final list = wisdomByLang[lang] ??
-      (lang == 'tr' ? dailyWisdomTr : dailyWisdomEn);
+  final list =
+      wisdomByLang[lang] ?? (lang == 'tr' ? dailyWisdomTr : dailyWisdomEn);
   final i = (dayOfMonth - 1).clamp(0, list.length - 1);
   return list[i];
 }
 
-/// Important Islamic dates for the given language (fallback: TR/EN table).
 List<IslamicEvent> islamicEventsFor(String language) {
   final generated = islamicEventsByLang[language];
   if (generated != null && generated.isNotEmpty) return generated;
   return [
     for (final e in islamicEvents)
-      (
-        month: e.$1,
-        day: e.$2,
-        name: e.$3[language] ?? e.$3['en'] ?? '',
-      ),
+      (month: e.$1, day: e.$2, name: e.$3[language] ?? e.$3['en'] ?? ''),
   ];
 }
 

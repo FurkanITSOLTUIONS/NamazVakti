@@ -15,7 +15,6 @@ class SavedLocation {
   });
 }
 
-/// Single place for all persisted settings. Stored on the device only.
 class AppStore {
   AppStore._(this._p);
   final SharedPreferences _p;
@@ -23,7 +22,8 @@ class AppStore {
   static Future<AppStore> open() async =>
       AppStore._(await SharedPreferences.getInstance());
 
-  String get lang => _p.getString('lang') ?? 'tr';
+  String? get savedLang => _p.getString('lang');
+  String get lang => savedLang ?? 'tr';
   Future<void> setLang(String v) => _p.setString('lang', v);
 
   bool get darkMode => _p.getBool('dark') ?? false;
@@ -38,7 +38,6 @@ class AppStore {
   bool get use24h => _p.getBool('use_24h') ?? true;
   Future<void> setUse24h(bool v) => _p.setBool('use_24h', v);
 
-  /// Formats an "HH:mm" string according to the 12/24h preference.
   String formatHm(String hhmm, {bool? force24}) {
     final p = hhmm.split(':');
     if (p.length < 2) return hhmm;
@@ -61,8 +60,7 @@ class AppStore {
   int get calculationMethod => _p.getInt('calc_method') ?? 13;
   Future<void> setCalculationMethod(int v) => _p.setInt('calc_method', v);
 
-  String adhanFor(String prayer) =>
-      _p.getString('adhan_$prayer') ?? 'default';
+  String adhanFor(String prayer) => _p.getString('adhan_$prayer') ?? 'default';
   Future<void> setAdhanFor(String prayer, String value) =>
       _p.setString('adhan_$prayer', value);
 
@@ -74,12 +72,12 @@ class AppStore {
   }
 
   SavedLocation get location => SavedLocation(
-        useGps: _p.getBool('use_gps') ?? true,
-        locationId: _p.getString('loc_id'),
-        label: _p.getString('loc_label'),
-        city: _p.getString('loc_city'),
-        country: _p.getString('loc_country'),
-      );
+    useGps: _p.getBool('use_gps') ?? true,
+    locationId: _p.getString('loc_id'),
+    label: _p.getString('loc_label'),
+    city: _p.getString('loc_city'),
+    country: _p.getString('loc_country'),
+  );
 
   Future<void> saveLocation(SavedLocation l) async {
     await _p.setBool('use_gps', l.useGps);

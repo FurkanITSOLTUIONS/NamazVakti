@@ -1,11 +1,12 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../main.dart';
-import '../services/notifications.dart';
-import '../services/strings.dart';
-import '../ui.dart';
+import 'package:namaz_vakti/main.dart';
+import 'package:namaz_vakti/data/notifications.dart';
+import 'package:namaz_vakti/core/strings.dart';
+import 'package:namaz_vakti/core/ui.dart';
 
 const _appVersion = '1.0.0';
 
@@ -40,6 +41,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _setLang(String code) async {
     await appStore.setLang(code);
     lang = code;
+    Intl.defaultLocale = code;
     if (mounted) _rebuildApp();
   }
 
@@ -102,7 +104,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               for (final p in _prayers)
                 _NavRow(
                   icon: Icons.music_note,
-                  title: t('soundSelection${p[0].toUpperCase()}${p.substring(1)}'),
+                  title: t(
+                    'soundSelection${p[0].toUpperCase()}${p.substring(1)}',
+                  ),
                   trailing: _soundLabel(appStore.adhanFor(p)),
                   onTap: () => _pickSound(p),
                 ),
@@ -132,10 +136,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _NavRow(
                 icon: Icons.calculate,
                 title: t('calculationMethod'),
-                trailing: t(_methods
-                        .firstWhere((m) => m.$1 == appStore.calculationMethod,
-                            orElse: () => _methods.first)
-                        .$2),
+                trailing: t(
+                  _methods
+                      .firstWhere(
+                        (m) => m.$1 == appStore.calculationMethod,
+                        orElse: () => _methods.first,
+                      )
+                      .$2,
+                ),
                 onTap: _pickMethod,
               ),
             ]),
@@ -167,8 +175,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 icon: Icons.language,
                 title: t('language'),
                 trailing: appLanguages
-                    .firstWhere((l) => l.$1 == appStore.lang,
-                        orElse: () => appLanguages.first)
+                    .firstWhere(
+                      (l) => l.$1 == appStore.lang,
+                      orElse: () => appLanguages.first,
+                    )
                     .$2,
                 onTap: _pickLanguage,
               ),
@@ -176,33 +186,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             SectionHeader(t('uiScale')),
             GlassCard(
-              child: Column(children: [
-                Row(children: [
-                  const Icon(Icons.format_size, color: gold),
-                  const SizedBox(width: 12),
-                  Text(
-                    t('uiScale'),
-                    style: const TextStyle(color: Colors.white, fontSize: 15),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.format_size, color: gold),
+                      const SizedBox(width: 12),
+                      Text(
+                        t('uiScale'),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${(appStore.uiScale * 100).round()}%',
+                        style: const TextStyle(color: Colors.white70),
+                      ),
+                    ],
                   ),
-                  const Spacer(),
-                  Text(
-                    '${(appStore.uiScale * 100).round()}%',
-                    style: const TextStyle(color: Colors.white70),
+                  Slider(
+                    value: appStore.uiScale,
+                    min: 0.8,
+                    max: 1.3,
+                    divisions: 10,
+                    activeColor: gold,
+                    onChanged: (v) {
+                      appStore.setUiScale(v);
+                      setState(() {});
+                      _rebuildApp();
+                    },
                   ),
-                ]),
-                Slider(
-                  value: appStore.uiScale,
-                  min: 0.8,
-                  max: 1.3,
-                  divisions: 10,
-                  activeColor: gold,
-                  onChanged: (v) {
-                    appStore.setUiScale(v);
-                    setState(() {});
-                    _rebuildApp();
-                  },
-                ),
-              ]),
+                ],
+              ),
             ),
 
             SectionHeader(t('about')),
@@ -217,10 +234,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 icon: Icons.share,
                 title: t('shareApp'),
                 subtitle: t('shareAppDesc'),
-                onTap: () => SharePlus.instance.share(ShareParams(
-                      text:
-                          '${t('shareText')}\nhttps://github.com/FurkanITSOLTUIONS/NamazVakti',
-                    )),
+                onTap: () => SharePlus.instance.share(
+                  ShareParams(
+                    text:
+                        '${t('shareText')}\nhttps://github.com/FurkanITSOLTUIONS/NamazVakti',
+                  ),
+                ),
               ),
               _NavRow(
                 icon: Icons.privacy_tip,
@@ -242,18 +261,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Widget _card(List<Widget> children) => GlassCard(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Column(children: children),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 4),
+    child: Column(children: children),
+  );
 
   String _soundLabel(String value) {
     return value == 'adhan' ? t('adhanSound') : t('soundDefault');
   }
 
   void _showNotAvailable() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(t('notAvailable'))),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(t('notAvailable'))));
   }
 
   Future<void> _showAbout() {
@@ -271,7 +289,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('close'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(t('close')),
+          ),
         ],
       ),
     );
@@ -284,17 +305,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => SimpleDialog(
         title: Text(t('adhanSound')),
         children: [
-          RadioListTile<String>(
-            value: 'default',
+          RadioGroup<String>(
             groupValue: current,
-            title: Text(t('soundDefault')),
             onChanged: (v) => Navigator.pop(ctx, v),
-          ),
-          RadioListTile<String>(
-            value: 'adhan',
-            groupValue: current,
-            title: Text(t('soundNasip${prayer[0].toUpperCase()}${prayer.substring(1)}')),
-            onChanged: (v) => Navigator.pop(ctx, v),
+            child: Column(
+              children: [
+                RadioListTile<String>(
+                  value: 'default',
+                  title: Text(t('soundDefault')),
+                ),
+                RadioListTile<String>(
+                  value: 'adhan',
+                  title: Text(
+                    t(
+                      'soundNasip${prayer[0].toUpperCase()}${prayer.substring(1)}',
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -334,17 +363,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => SimpleDialog(
         title: Text(t('apiSource')),
         children: [
-          RadioListTile<String>(
-            value: 'diyanet',
+          RadioGroup<String>(
             groupValue: appStore.apiSource,
-            title: Text(t('sourceDiyanet')),
             onChanged: (v) => Navigator.pop(ctx, v),
-          ),
-          RadioListTile<String>(
-            value: 'aladhan',
-            groupValue: appStore.apiSource,
-            title: Text(t('sourceAladhan')),
-            onChanged: (v) => Navigator.pop(ctx, v),
+            child: Column(
+              children: [
+                RadioListTile<String>(
+                  value: 'diyanet',
+                  title: Text(t('sourceDiyanet')),
+                ),
+                RadioListTile<String>(
+                  value: 'aladhan',
+                  title: Text(t('sourceAladhan')),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -361,13 +394,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => SimpleDialog(
         title: Text(t('calculationMethod')),
         children: [
-          for (final m in _methods)
-            RadioListTile<int>(
-              value: m.$1,
-              groupValue: appStore.calculationMethod,
-              title: Text(t(m.$2)),
-              onChanged: (v) => Navigator.pop(ctx, v),
+          RadioGroup<int>(
+            groupValue: appStore.calculationMethod,
+            onChanged: (v) => Navigator.pop(ctx, v),
+            child: Column(
+              children: [
+                for (final m in _methods)
+                  RadioListTile<int>(value: m.$1, title: Text(t(m.$2))),
+              ],
             ),
+          ),
         ],
       ),
     );
@@ -383,13 +419,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => SimpleDialog(
         title: Text(t('selectLanguage')),
         children: [
-          for (final l in appLanguages)
-            RadioListTile<String>(
-              value: l.$1,
-              groupValue: appStore.lang,
-              title: Text(l.$2),
-              onChanged: (v) => Navigator.pop(ctx, v),
+          RadioGroup<String>(
+            groupValue: appStore.lang,
+            onChanged: (v) => Navigator.pop(ctx, v),
+            child: Column(
+              children: [
+                for (final l in appLanguages)
+                  RadioListTile<String>(value: l.$1, title: Text(l.$2)),
+              ],
             ),
+          ),
         ],
       ),
     );
@@ -415,10 +454,16 @@ class _SwitchRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SwitchListTile(
       secondary: Icon(icon, color: gold),
-      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15)),
+      title: Text(
+        title,
+        style: const TextStyle(color: Colors.white, fontSize: 15),
+      ),
       subtitle: subtitle == null
           ? null
-          : Text(subtitle!, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+          : Text(
+              subtitle!,
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
+            ),
       value: value,
       activeThumbColor: gold,
       onChanged: onChanged,
@@ -444,13 +489,22 @@ class _NavRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: Icon(icon, color: gold),
-      title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 15)),
+      title: Text(
+        title,
+        style: const TextStyle(color: Colors.white, fontSize: 15),
+      ),
       subtitle: subtitle == null
           ? null
-          : Text(subtitle!, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+          : Text(
+              subtitle!,
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
+            ),
       trailing: trailing == null
           ? const Icon(Icons.chevron_right, color: Colors.white38)
-          : Text(trailing!, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+          : Text(
+              trailing!,
+              style: const TextStyle(color: Colors.white70, fontSize: 13),
+            ),
       onTap: onTap,
     );
   }

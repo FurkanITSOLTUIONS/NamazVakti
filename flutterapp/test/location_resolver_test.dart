@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:namaz_vakti/services/ezanvakti_api.dart';
-import 'package:namaz_vakti/services/location_resolver.dart';
+import 'package:namaz_vakti/data/ezanvakti_api.dart';
+import 'package:namaz_vakti/data/location_resolver.dart';
 
 /// Fake of the Ezan Vakti hierarchy (country -> il -> ilçe).
 class FakeSource implements PlaceSource {
@@ -25,11 +25,13 @@ class FakeSource implements PlaceSource {
   };
 
   @override
-  Future<List<Place>> countries() async =>
-      [const Place(id: 'T1', name: 'TURKIYE', nameEn: 'TURKEY')];
+  Future<List<Place>> countries() async => [
+    const Place(id: 'T1', name: 'TURKIYE', nameEn: 'TURKEY'),
+  ];
 
   @override
-  Future<List<Place>> cities(String countryId) async => cityMap[countryId] ?? [];
+  Future<List<Place>> cities(String countryId) async =>
+      cityMap[countryId] ?? [];
 
   @override
   Future<List<Place>> districts(String cityId) async => distMap[cityId] ?? [];
@@ -42,24 +44,30 @@ void main() {
   late LocationResolver r;
   setUp(() => r = LocationResolver(FakeSource()));
 
-  test('Bolvadin (ilçe) inside Afyonkarahisar is picked, not Afyon/merkez', () async {
-    final loc = await r.resolve(
-      countryCode: 'TR',
-      province: 'Afyonkarahisar',
-      districts: ['Bolvadin'],
-    );
-    expect(loc.id, '9002');
-    expect(loc.label, 'Bolvadin, Afyonkarahisar');
-  });
+  test(
+    'Bolvadin (ilçe) inside Afyonkarahisar is picked, not Afyon/merkez',
+    () async {
+      final loc = await r.resolve(
+        countryCode: 'TR',
+        province: 'Afyonkarahisar',
+        districts: ['Bolvadin'],
+      );
+      expect(loc.id, '9002');
+      expect(loc.label, 'Bolvadin, Afyonkarahisar');
+    },
+  );
 
-  test('Province name "Afyon" (short) still resolves to Afyonkarahisar', () async {
-    final loc = await r.resolve(
-      countryCode: 'TR',
-      province: 'Afyon',
-      districts: ['Bolvadin'],
-    );
-    expect(loc.id, '9002');
-  });
+  test(
+    'Province name "Afyon" (short) still resolves to Afyonkarahisar',
+    () async {
+      final loc = await r.resolve(
+        countryCode: 'TR',
+        province: 'Afyon',
+        districts: ['Bolvadin'],
+      );
+      expect(loc.id, '9002');
+    },
+  );
 
   test('Unknown ilçe falls back to Merkez of the province', () async {
     final loc = await r.resolve(
@@ -71,15 +79,18 @@ void main() {
     expect(loc.label, 'Merkez, Afyonkarahisar');
   });
 
-  test('Province missing: ilçe name is searched across all provinces', () async {
-    final loc = await r.resolve(
-      countryCode: 'TR',
-      province: null,
-      districts: ['Bergama'],
-    );
-    expect(loc.id, '8002');
-    expect(loc.label, 'Bergama, İzmir');
-  });
+  test(
+    'Province missing: ilçe name is searched across all provinces',
+    () async {
+      final loc = await r.resolve(
+        countryCode: 'TR',
+        province: null,
+        districts: ['Bergama'],
+      );
+      expect(loc.id, '8002');
+      expect(loc.label, 'Bergama, İzmir');
+    },
+  );
 
   test('Merkez named after the province (real Diyanet data) is used', () async {
     final src = FakeSource()
@@ -99,7 +110,11 @@ void main() {
   test('Turkish characters are normalised (İzmir / ISTANBUL)', () async {
     expect(normalizeName('İzmir'), 'IZMIR');
     expect(normalizeName('Şanlıurfa'), 'SANLIURFA');
-    final loc = await r.resolve(countryCode: 'TR', province: 'İstanbul', districts: []);
+    final loc = await r.resolve(
+      countryCode: 'TR',
+      province: 'İstanbul',
+      districts: [],
+    );
     expect(loc.id, '7001');
     expect(titleCase('İZMİR'), 'İzmir');
     expect(titleCase('AFYONKARAHISAR'), 'Afyonkarahisar');

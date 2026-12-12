@@ -4,11 +4,9 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'ezanvakti_api.dart';
-import 'strings.dart';
+import 'package:namaz_vakti/data/ezanvakti_api.dart';
+import 'package:namaz_vakti/core/strings.dart';
 
-/// Schedules one notification per prayer for the next days in the times list.
-/// iOS allows max 64 pending local notifications, so we keep it bounded.
 class PrayerNotifier {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static const _channelDefault = 'prayer_times';
@@ -37,10 +35,14 @@ class PrayerNotifier {
 
   static Future<void> requestPermissions() async {
     await _plugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.requestNotificationsPermission();
     await _plugin
-        .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
         ?.requestPermissions(alert: true, badge: false, sound: true);
   }
 
@@ -49,19 +51,21 @@ class PrayerNotifier {
   static NotificationDetails _details({
     required bool vibration,
     bool adhan = false,
-  }) =>
-      NotificationDetails(
-        android: AndroidNotificationDetails(
-          adhan ? _channelAdhan : _channelDefault,
-          adhan ? 'Prayer Adhan' : 'Prayer Times',
-          channelDescription: 'Prayer time alerts',
-          importance: Importance.high,
-          priority: Priority.high,
-          enableVibration: vibration,
-          sound: adhan ? const RawResourceAndroidNotificationSound('adhan') : null,
-        ),
-        iOS: const DarwinNotificationDetails(presentSound: true, presentAlert: true),
-      );
+  }) => NotificationDetails(
+    android: AndroidNotificationDetails(
+      adhan ? _channelAdhan : _channelDefault,
+      adhan ? 'Prayer Adhan' : 'Prayer Times',
+      channelDescription: 'Prayer time alerts',
+      importance: Importance.high,
+      priority: Priority.high,
+      enableVibration: vibration,
+      sound: adhan ? const RawResourceAndroidNotificationSound('adhan') : null,
+    ),
+    iOS: const DarwinNotificationDetails(
+      presentSound: true,
+      presentAlert: true,
+    ),
+  );
 
   static Future<void> scheduleDays(
     List<DayTimes> days, {
@@ -112,7 +116,6 @@ class PrayerNotifier {
     }
   }
 
-  /// Fires an immediate notification (used by the "Test Notification" row).
   static Future<void> showTest(
     String title,
     String body, {

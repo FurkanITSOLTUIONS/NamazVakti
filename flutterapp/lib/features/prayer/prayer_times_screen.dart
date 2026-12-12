@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../main.dart';
-import '../services/app_store.dart';
-import '../services/ezanvakti_api.dart';
-import '../services/location_resolver.dart';
-import '../services/notifications.dart';
-import '../services/prayer_service.dart';
-import '../services/strings.dart';
-import '../services/widget_bridge.dart';
-import '../ui.dart';
-import 'calendar_screen.dart';
-import 'place_picker_screen.dart';
+import 'package:namaz_vakti/main.dart';
+import 'package:namaz_vakti/core/app_store.dart';
+import 'package:namaz_vakti/data/ezanvakti_api.dart';
+import 'package:namaz_vakti/data/location_resolver.dart';
+import 'package:namaz_vakti/data/notifications.dart';
+import 'package:namaz_vakti/data/prayer_service.dart';
+import 'package:namaz_vakti/core/strings.dart';
+import 'package:namaz_vakti/core/widget_bridge.dart';
+import 'package:namaz_vakti/core/ui.dart';
+import 'package:namaz_vakti/features/calendar/calendar_screen.dart';
+import 'package:namaz_vakti/features/location/place_picker_screen.dart';
 
 class PrayerTimesScreen extends StatefulWidget {
   const PrayerTimesScreen({super.key});
@@ -32,7 +32,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   Timer? _tick;
   DateTime _now = DateTime.now();
 
-  String get _locale => lang == 'tr' ? 'tr' : 'en';
+  String get _locale => lang;
 
   @override
   void initState() {
@@ -55,7 +55,8 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed &&
         (_lastLoad == null ||
-            DateTime.now().difference(_lastLoad!) > const Duration(minutes: 30))) {
+            DateTime.now().difference(_lastLoad!) >
+                const Duration(minutes: 30))) {
       _load();
     }
   }
@@ -97,39 +98,49 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(t('changeLocation')),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.my_location),
-            title: Text(t('useGps')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.pop(ctx, 'gps'),
-          ),
-          ListTile(
-            leading: const Icon(Icons.place),
-            title: Text('${t('pickCity')} / ${t('pickDistrict')}'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.pop(ctx, 'pick'),
-          ),
-        ]),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.my_location),
+              title: Text(t('useGps')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pop(ctx, 'gps'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.place),
+              title: Text('${t('pickCity')} / ${t('pickDistrict')}'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pop(ctx, 'pick'),
+            ),
+          ],
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(t('cancel'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(t('cancel')),
+          ),
         ],
       ),
     );
     if (!mounted || choice == null) return;
     if (choice == 'gps') {
       final saved = appStore.location;
-      await appStore.saveLocation(SavedLocation(
-        useGps: true,
-        locationId: saved.locationId,
-        label: saved.label,
-        city: saved.city,
-        country: saved.country,
-      ));
+      await appStore.saveLocation(
+        SavedLocation(
+          useGps: true,
+          locationId: saved.locationId,
+          label: saved.label,
+          city: saved.city,
+          country: saved.country,
+        ),
+      );
       await _load();
     } else {
       final picked = await Navigator.of(context).push<ResolvedLocation>(
-        MaterialPageRoute(builder: (_) => PlacePickerScreen(source: _service.api)),
+        MaterialPageRoute(
+          builder: (_) => PlacePickerScreen(source: _service.api),
+        ),
       );
       if (picked == null) return;
       await _service.useManual(picked);
@@ -203,7 +214,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
 
   Widget _body() {
     if (_loading && _data == null) {
-      return const Center(child: CircularProgressIndicator(color: Colors.white));
+      return const Center(
+        child: CircularProgressIndicator(color: Colors.white),
+      );
     }
     if (_data == null) {
       return Center(
@@ -227,14 +240,18 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(children: [
-            const Icon(Icons.error_outline, color: Color(0xFFEF9A9A)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(message,
-                  style: const TextStyle(color: Colors.white, fontSize: 14)),
-            ),
-          ]),
+          Row(
+            children: [
+              const Icon(Icons.error_outline, color: Color(0xFFEF9A9A)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  message,
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                ),
+              ),
+            ],
+          ),
           if (withRetry) ...[
             const SizedBox(height: 12),
             Row(
@@ -242,8 +259,10 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
               children: [
                 TextButton(
                   onPressed: _openLocation,
-                  child: Text(t('changeLocation'),
-                      style: const TextStyle(color: Colors.white70)),
+                  child: Text(
+                    t('changeLocation'),
+                    style: const TextStyle(color: Colors.white70),
+                  ),
                 ),
                 const SizedBox(width: 8),
                 FilledButton(
@@ -268,13 +287,43 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
     final hijri = _hijriParts(today?.hicri);
     final next = _nextInfo();
     final rows = <_PrayerRow>[
-      _PrayerRow('fajr', Icons.wb_twilight, const Color(0xFF80CBC4), today?.imsak),
-      _PrayerRow('sunrise', Icons.wb_sunny, const Color(0xFFFFE082), today?.gunes,
-          info: true),
-      _PrayerRow('dhuhr', Icons.brightness_5, const Color(0xFFFFF176), today?.ogle),
-      _PrayerRow('asr', Icons.brightness_6, const Color(0xFFFFD54F), today?.ikindi),
-      _PrayerRow('maghrib', Icons.brightness_7, const Color(0xFFFFB74D), today?.aksam),
-      _PrayerRow('isha', Icons.nights_stay, const Color(0xFF9FA8DA), today?.yatsi),
+      _PrayerRow(
+        'fajr',
+        Icons.wb_twilight,
+        const Color(0xFF80CBC4),
+        today?.imsak,
+      ),
+      _PrayerRow(
+        'sunrise',
+        Icons.wb_sunny,
+        const Color(0xFFFFE082),
+        today?.gunes,
+        info: true,
+      ),
+      _PrayerRow(
+        'dhuhr',
+        Icons.brightness_5,
+        const Color(0xFFFFF176),
+        today?.ogle,
+      ),
+      _PrayerRow(
+        'asr',
+        Icons.brightness_6,
+        const Color(0xFFFFD54F),
+        today?.ikindi,
+      ),
+      _PrayerRow(
+        'maghrib',
+        Icons.brightness_7,
+        const Color(0xFFFFB74D),
+        today?.aksam,
+      ),
+      _PrayerRow(
+        'isha',
+        Icons.nights_stay,
+        const Color(0xFF9FA8DA),
+        today?.yatsi,
+      ),
     ];
     return SingleChildScrollView(
       key: const ValueKey('daily'),
@@ -286,10 +335,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
           const SizedBox(height: 14),
           _wisdomCard(),
           const SizedBox(height: 14),
-          if (next != null) ...[
-            _nextCard(next),
-            const SizedBox(height: 12),
-          ],
+          if (next != null) ...[_nextCard(next), const SizedBox(height: 12)],
           for (final r in rows)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
@@ -336,110 +382,118 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
 
   Widget _clockCard((int, int, String)? hijri) {
     return GlassCard(
-      child: Column(children: [
-        Text(
-          _clockText(),
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 40,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            letterSpacing: 1.5,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          DateFormat('dd MMMM yyyy, EEEE', _locale).format(_now),
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.white.withValues(alpha: 0.85),
-          ),
-        ),
-        if (hijri != null) ...[
-          const SizedBox(height: 4),
-          GestureDetector(
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => CalendarScreen(today: _data?.today),
-              ),
-            ),
-            child: Text(
-              '${hijri.$1} ${hijriMonthName(hijri.$2)} ${hijri.$3}',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                color: gold.withValues(alpha: 0.9),
-              ),
+      child: Column(
+        children: [
+          Text(
+            _clockText(),
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 40,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              letterSpacing: 1.5,
             ),
           ),
+          const SizedBox(height: 6),
+          Text(
+            DateFormat('dd MMMM yyyy, EEEE', _locale).format(_now),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              color: Colors.white.withValues(alpha: 0.85),
+            ),
+          ),
+          if (hijri != null) ...[
+            const SizedBox(height: 4),
+            GestureDetector(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => CalendarScreen(today: _data?.today),
+                ),
+              ),
+              child: Text(
+                '${hijri.$1} ${hijriMonthName(hijri.$2)} ${hijri.$3}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: gold.withValues(alpha: 0.9),
+                ),
+              ),
+            ),
+          ],
         ],
-      ]),
+      ),
     );
   }
 
   Widget _wisdomCard() {
     return GlassCard(
-      child: Row(children: [
-        const Icon(Icons.book, color: gold),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Text(
-            dailyWisdomFor(_now.day),
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.95),
+      child: Row(
+        children: [
+          const Icon(Icons.book, color: gold),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              dailyWisdomFor(_now.day),
+              style: TextStyle(
+                fontSize: 14,
+                color: Colors.white.withValues(alpha: 0.95),
+              ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
   Widget _nextCard(_NextInfo n) {
     return GlassCard(
-      child: Column(children: [
-        Text(
-          t('nextPrayer'),
-          style: TextStyle(
-            fontSize: 13,
-            color: Colors.white.withValues(alpha: 0.8),
+      child: Column(
+        children: [
+          Text(
+            t('nextPrayer'),
+            style: TextStyle(
+              fontSize: 13,
+              color: Colors.white.withValues(alpha: 0.8),
+            ),
           ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          t(n.key),
-          style: const TextStyle(
-            color: gold,
-            fontSize: 22,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        Text(appStore.formatHm(n.time),
-            style: const TextStyle(color: Colors.white, fontSize: 16)),
-        const SizedBox(height: 12),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-            value: n.progress,
-            minHeight: 8,
-            color: gold,
-            backgroundColor: Colors.white.withValues(alpha: 0.15),
-          ),
-        ),
-        const SizedBox(height: 10),
-        _Pulse(
-          child: Text(
-            _fmtDuration(n.remaining),
+          const SizedBox(height: 6),
+          Text(
+            t(n.key),
             style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
+              color: gold,
+              fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
           ),
-        ),
-      ]),
+          Text(
+            appStore.formatHm(n.time),
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+          ),
+          const SizedBox(height: 12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: n.progress,
+              minHeight: 8,
+              color: gold,
+              backgroundColor: Colors.white.withValues(alpha: 0.15),
+            ),
+          ),
+          const SizedBox(height: 10),
+          _Pulse(
+            child: Text(
+              _fmtDuration(n.remaining),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -454,36 +508,38 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
           color: Colors.white.withValues(alpha: p.info ? 0.08 : 0.12),
         ),
       ),
-      child: Row(children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: p.color.withValues(alpha: 0.2),
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: p.color.withValues(alpha: 0.2),
+            ),
+            child: Icon(p.icon, color: p.color, size: 24),
           ),
-          child: Icon(p.icon, color: p.color, size: 24),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            t(p.key),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              t(p.key),
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: Colors.white.withValues(alpha: alpha),
+              ),
+            ),
+          ),
+          Text(
+            p.time == null ? '--:--' : appStore.formatHm(p.time!),
             style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
               color: Colors.white.withValues(alpha: alpha),
             ),
           ),
-        ),
-        Text(
-          p.time == null ? '--:--' : appStore.formatHm(p.time!),
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-            color: Colors.white.withValues(alpha: alpha),
-          ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -526,15 +582,17 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
           ),
           GlassCard(
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-            child: Row(children: [
-              _cell(t('date')),
-              _cell(t('fajr')),
-              _cell(t('sunrise')),
-              _cell(t('dhuhr')),
-              _cell(t('asr')),
-              _cell(t('maghrib')),
-              _cell(t('isha')),
-            ]),
+            child: Row(
+              children: [
+                _cell(t('date')),
+                _cell(t('fajr')),
+                _cell(t('sunrise')),
+                _cell(t('dhuhr')),
+                _cell(t('asr')),
+                _cell(t('maghrib')),
+                _cell(t('isha')),
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           for (final d in groups['${m.year}-${m.month}']!) _monthRow(d, today),
@@ -561,25 +619,27 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
             ? Border.all(color: const Color(0xFFFFD54F).withValues(alpha: 0.45))
             : null,
       ),
-      child: Row(children: [
-        _cell(disp),
-        _cell(d.imsak),
-        _cell(d.gunes),
-        _cell(d.ogle),
-        _cell(d.ikindi),
-        _cell(d.aksam),
-        _cell(d.yatsi),
-      ]),
+      child: Row(
+        children: [
+          _cell(disp),
+          _cell(d.imsak),
+          _cell(d.gunes),
+          _cell(d.ogle),
+          _cell(d.ikindi),
+          _cell(d.aksam),
+          _cell(d.yatsi),
+        ],
+      ),
     );
   }
 
   Widget _cell(String text) => Expanded(
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white, fontSize: 10),
-        ),
-      );
+    child: Text(
+      text,
+      textAlign: TextAlign.center,
+      style: const TextStyle(color: Colors.white, fontSize: 10),
+    ),
+  );
 
   _NextInfo? _nextInfo() {
     final data = _data;
@@ -599,8 +659,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
     add('maghrib', today.aksam, base);
     add('isha', today.yatsi, base);
     final idx = data.days.indexOf(today);
-    final tomorrow =
-        (idx >= 0 && idx + 1 < data.days.length) ? data.days[idx + 1] : null;
+    final tomorrow = (idx >= 0 && idx + 1 < data.days.length)
+        ? data.days[idx + 1]
+        : null;
     if (tomorrow != null) {
       add('fajr', tomorrow.imsak, base.add(const Duration(days: 1)));
     }
@@ -610,7 +671,8 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
       if (!item.$3.isAfter(now)) continue;
       DateTime prevAt;
       if (i == 0) {
-        prevAt = _at(today.yatsi, base.subtract(const Duration(days: 1))) ??
+        prevAt =
+            _at(today.yatsi, base.subtract(const Duration(days: 1))) ??
             item.$3.subtract(const Duration(hours: 5));
       } else {
         prevAt = seq[i - 1].$3;
@@ -686,7 +748,6 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
     return DateTime(y, m, d);
   }
 
-  /// Ezan Vakti returns "d.M.yyyy" (e.g. "27.5.1447").
   (int, int, String)? _hijriParts(String? hicri) {
     if (hicri == null || hicri.isEmpty) return null;
     final p = hicri.split('.');
@@ -714,7 +775,13 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
 }
 
 class _PrayerRow {
-  const _PrayerRow(this.key, this.icon, this.color, this.time, {this.info = false});
+  const _PrayerRow(
+    this.key,
+    this.icon,
+    this.color,
+    this.time, {
+    this.info = false,
+  });
   final String key;
   final IconData icon;
   final Color color;

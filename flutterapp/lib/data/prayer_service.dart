@@ -3,13 +3,13 @@ import 'package:flutter/widgets.dart' show Locale;
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
-import 'app_store.dart';
-import 'ezanvakti_api.dart';
-import 'location_resolver.dart';
+import 'package:namaz_vakti/core/app_store.dart';
+import 'package:namaz_vakti/data/ezanvakti_api.dart';
+import 'package:namaz_vakti/data/location_resolver.dart';
 
 class LoadedPrayers {
   final ResolvedLocation location;
-  final List<DayTimes> days; // ~30 days, from today
+  final List<DayTimes> days;
   final DayTimes? today;
   final bool fromGps;
   const LoadedPrayers({
@@ -20,7 +20,6 @@ class LoadedPrayers {
   });
 }
 
-/// Loads prayer times for either the device GPS location or a saved place.
 class PrayerService {
   PrayerService(this.store);
   final AppStore store;
@@ -36,13 +35,15 @@ class PrayerService {
       try {
         loc = await _resolveFromGps();
         fromGps = true;
-        await store.saveLocation(SavedLocation(
-          useGps: true,
-          locationId: loc.id,
-          label: loc.label,
-          city: loc.city,
-          country: loc.country,
-        ));
+        await store.saveLocation(
+          SavedLocation(
+            useGps: true,
+            locationId: loc.id,
+            label: loc.label,
+            city: loc.city,
+            country: loc.country,
+          ),
+        );
       } catch (e) {
         debugPrint('GPS location failed: $e');
       }
@@ -59,17 +60,23 @@ class PrayerService {
 
     final days = await api.times(loc.id);
     final today = _pickToday(days);
-    return LoadedPrayers(location: loc, days: days, today: today, fromGps: fromGps);
+    return LoadedPrayers(
+      location: loc,
+      days: days,
+      today: today,
+      fromGps: fromGps,
+    );
   }
 
-  /// Pick a place manually (used by the location picker).
-  Future<void> useManual(ResolvedLocation loc) => store.saveLocation(SavedLocation(
-        useGps: false,
-        locationId: loc.id,
-        label: loc.label,
-        city: loc.city,
-        country: loc.country,
-      ));
+  Future<void> useManual(ResolvedLocation loc) => store.saveLocation(
+    SavedLocation(
+      useGps: false,
+      locationId: loc.id,
+      label: loc.label,
+      city: loc.city,
+      country: loc.country,
+    ),
+  );
 
   Future<ResolvedLocation> _fallbackIstanbul() async {
     final cities = await api.countries();
@@ -78,7 +85,12 @@ class PrayerService {
     final ist = list.firstWhere((c) => normalizeName(c.name) == 'ISTANBUL');
     final d = await api.districts(ist.id);
     final id = LocationResolver.merkezOf(d, ist.name).id;
-    return ResolvedLocation(id: id, label: 'Istanbul, Turkiye', city: 'ISTANBUL', country: 'TURKIYE');
+    return ResolvedLocation(
+      id: id,
+      label: 'Istanbul, Turkiye',
+      city: 'ISTANBUL',
+      country: 'TURKIYE',
+    );
   }
 
   Future<ResolvedLocation> _resolveFromGps() async {
@@ -86,15 +98,14 @@ class PrayerService {
     if (perm == LocationPermission.denied) {
       perm = await Geolocator.requestPermission();
     }
-    if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
+    if (perm == LocationPermission.denied ||
+        perm == LocationPermission.deniedForever) {
       throw LocationNotFound('permission');
     }
     if (!await Geolocator.isLocationServiceEnabled()) {
       throw LocationNotFound('service disabled');
     }
 
-    // Always ask for a FRESH fix; last-known position can be hours or
-    // another city old, which caused the wrong-city bug.
     Position pos;
     try {
       pos = await Geolocator.getCurrentPosition(
@@ -109,20 +120,22 @@ class PrayerService {
       pos = last;
     }
 
-    final marks = await Geocoding(locale: const Locale('tr', 'TR')).placemarkFromCoordinates(
-      pos.latitude,
-      pos.longitude,
-    );
+    final marks = await Geocoding(locale: const Locale('tr', 'TR'))
+        .placemarkFromCoordinates(pos.latitude, pos.longitude);
     if (marks.isEmpty) throw LocationNotFound('no placemark');
     final m = marks.first;
-    final country = (m.isoCountryCode ?? '').isNotEmpty ? m.isoCountryCode! : 'TR';
+    final country = (m.isoCountryCode ?? '').isNotEmpty
+        ? m.isoCountryCode!
+        : 'TR';
 
     final districts = <String>[
       if ((m.subAdministrativeArea ?? '').isNotEmpty) m.subAdministrativeArea!,
       if ((m.locality ?? '').isNotEmpty) m.locality!,
     ];
-    debugPrint('Geocoded: admin=${m.administrativeArea} sub=${m.subAdministrativeArea} '
-        'locality=${m.locality} cc=$country');
+    debugPrint(
+      'Geocoded: admin=${m.administrativeArea} sub=${m.subAdministrativeArea} '
+      'locality=${m.locality} cc=$country',
+    );
 
     return resolver.resolve(
       countryCode: country,

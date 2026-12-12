@@ -1,17 +1,36 @@
-# namaz_vakti
+# Namaz Vakti
 
-A new Flutter project.
+Flutter app for daily prayer times, qibla direction, tasbih and the Hijri calendar.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Daily and monthly prayer times with a live countdown.
+- GPS location and manual province/district selection.
+- Qibla compass and digital tasbih counter.
+- Hijri calendar with Islamic events.
+- Adhan playback and prayer notifications.
+- Turkish, English, Arabic, German, French and Dutch.
+- iOS home-screen widget.
 
-A few resources to get you started if this is your first Flutter project:
+## Structure
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+lib/
+  core/       settings, translations, shared UI, widget bridge
+  data/       API, location, prayer service, notifications
+  features/   prayer, qibla, tasbih, calendar, settings, location
+  main.dart   app entry point
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Build
+
+```bash
+flutter pub get
+flutter build apk --release
+flutter build ios --release --no-codesign
+```
+
+## Release signing
+
+Android release builds read `android/key.properties` when present and fall back
+to the debug key otherwise. See [SIGNING.md](../SIGNING.md) for iOS.

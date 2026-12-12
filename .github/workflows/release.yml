@@ -63,8 +63,36 @@ jobs:
       - name: Get packages
         run: flutter pub get
 
+      - name: Configure Android signing
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No Android keystore secret configured; building with the debug key."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+          {
+            echo "storePassword=${KEYSTORE_PASSWORD}"
+            echo "keyPassword=${KEY_PASSWORD}"
+            echo "keyAlias=${KEY_ALIAS}"
+            echo "storeFile=release.jks"
+          } > android/key.properties
+
       - name: Build APK (universal)
-        run: flutter build apk --release
+        run: >
+          flutter build apk --release
+          --obfuscate --split-debug-info=build/symbols/android
+
+      - name: Upload Android symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-symbols
+          path: ${{ github.workspace }}/flutterapp/build/symbols/android
+          if-no-files-found: ignore
 
       - name: Collect APK
         run: |
@@ -121,7 +149,16 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          flutter build ios --release --no-codesign 2>&1 | tee "$RUNNER_TEMP/ios_build.log"
+          flutter build ios --release --no-codesign \
+            --obfuscate --split-debug-info=build/symbols/ios 2>&1 | tee "$RUNNER_TEMP/ios_build.log"
+
+      - name: Upload iOS symbols
+        if: steps.ios_build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-symbols
+          path: ${{ github.workspace }}/flutterapp/build/symbols/ios
+          if-no-files-found: ignore
 
       - name: Surface iOS build errors
         if: steps.ios_build.outcome == 'failure'
