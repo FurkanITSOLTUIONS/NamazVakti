@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import WidgetKit
 
@@ -180,7 +181,7 @@ struct NamazVaktiWidgetEntryView: View {
       .frame(maxWidth: .infinity, alignment: .leading)
 
       VStack(alignment: .leading, spacing: 4) {
-        ForEach(entry.times.filter { $0.epoch > 0 }.prefix(6)) { item in
+        ForEach(Array(entry.times.filter { $0.epoch > 0 }.prefix(6))) { item in
           HStack {
             Text(item.name)
               .font(.system(size: 11))

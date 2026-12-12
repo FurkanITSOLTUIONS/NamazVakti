@@ -117,7 +117,27 @@ jobs:
           fi
 
       - name: Build unsigned iOS app
-        run: flutter build ios --release --no-codesign
+        id: ios_build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee "$RUNNER_TEMP/ios_build.log"
+
+      - name: Surface iOS build errors
+        if: steps.ios_build.outcome == 'failure'
+        run: |
+          LOG="$RUNNER_TEMP/ios_build.log"
+          echo "===== last 80 lines ====="
+          tail -n 80 "$LOG" || true
+          echo "===== error lines ====="
+          grep -aiE "error:|fatal error|The following build commands failed|does not contain|not found|cannot|failed to|Invalid|requires" "$LOG" \
+            | tail -n 50 \
+            | while IFS= read -r line; do
+                line="${line//'%'/'%25'}"
+                line="${line//$'\r'/}"
+                printf '::error::%s\n' "$line"
+              done
+          exit 1
 
       - name: Package into unsigned .ipa
         run: |
