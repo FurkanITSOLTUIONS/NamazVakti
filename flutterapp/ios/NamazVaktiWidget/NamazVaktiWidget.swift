@@ -114,6 +114,8 @@ struct NamazVaktiWidgetEntryView: View {
     Group {
       if family == .systemSmall {
         small
+      } else if family == .systemLarge {
+        large
       } else {
         medium
       }
@@ -195,6 +197,39 @@ struct NamazVaktiWidgetEntryView: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     }
+  }
+  private var large: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      header
+      if let next {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+          Text(next.name)
+            .font(.system(size: 20, weight: .bold))
+            .foregroundColor(gold)
+          Spacer(minLength: 4)
+          Text(next.time)
+            .font(.system(size: 28, weight: .bold))
+            .foregroundColor(.white)
+        }
+        Text(countdown(to: next.epoch, from: entry.date))
+          .font(.system(size: 14, weight: .semibold, design: .monospaced))
+          .foregroundColor(.white.opacity(0.9))
+      }
+      VStack(alignment: .leading, spacing: 5) {
+        ForEach(Array(entry.times.filter { $0.epoch > 0 })) { item in
+          HStack {
+            Text(item.name)
+              .font(.system(size: 13))
+              .foregroundColor(item.id == next?.id ? gold : .white.opacity(0.85))
+            Spacer(minLength: 4)
+            Text(item.time)
+              .font(.system(size: 13, weight: .semibold))
+              .foregroundColor(item.id == next?.id ? gold : .white)
+          }
+        }
+      }
+    }
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
   }
 }
 
