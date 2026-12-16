@@ -76,6 +76,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
         _loading = false;
         _lastLoad = DateTime.now();
       });
+      _pushWidget(data);
       if (appStore.notifications) {
         await PrayerNotifier.scheduleDays(
           data.days,
@@ -83,7 +84,6 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
           useAdhan: (k) => appStore.adhanFor(k) != 'default',
         );
       }
-      _pushWidget(data);
     } catch (e) {
       if (!mounted) return;
       setState(() {

@@ -9,7 +9,7 @@ import 'package:namaz_vakti/data/prayer_service.dart';
 import 'package:namaz_vakti/core/strings.dart';
 import 'package:namaz_vakti/core/ui.dart';
 
-const _appVersion = '2.0.3';
+const _appVersion = '2.0.4';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
