@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 
 import 'package:namaz_vakti/main.dart';
 import 'package:namaz_vakti/data/notifications.dart';
+import 'package:namaz_vakti/data/prayer_service.dart';
 import 'package:namaz_vakti/core/strings.dart';
 import 'package:namaz_vakti/core/ui.dart';
 
@@ -83,6 +84,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 onChanged: (v) async {
                   await appStore.setNotifications(v);
                   if (v) await PrayerNotifier.requestPermissions();
+                  await PrayerService(appStore).rescheduleNotifications();
                   setState(() {});
                 },
               ),
@@ -94,6 +96,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   value: appStore.vibration,
                   onChanged: (v) async {
                     await appStore.setVibration(v);
+                    await PrayerService(appStore).rescheduleNotifications();
                     setState(() {});
                   },
                 ),
@@ -330,6 +333,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     if (chosen != null) {
       await appStore.setAdhanFor(prayer, chosen);
+      await PrayerService(appStore).rescheduleNotifications();
       setState(() {});
     }
   }

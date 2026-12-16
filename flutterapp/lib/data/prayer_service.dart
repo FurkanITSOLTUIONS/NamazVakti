@@ -6,6 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:namaz_vakti/core/app_store.dart';
 import 'package:namaz_vakti/data/ezanvakti_api.dart';
 import 'package:namaz_vakti/data/location_resolver.dart';
+import 'package:namaz_vakti/data/notifications.dart';
 
 class LoadedPrayers {
   final ResolvedLocation location;
@@ -77,6 +78,19 @@ class PrayerService {
       country: loc.country,
     ),
   );
+
+  Future<void> rescheduleNotifications() async {
+    if (!store.notifications) {
+      await PrayerNotifier.cancelAll();
+      return;
+    }
+    final data = await load();
+    await PrayerNotifier.scheduleDays(
+      data.days,
+      vibration: store.vibration,
+      useAdhan: (k) => store.adhanFor(k) != 'default',
+    );
+  }
 
   Future<ResolvedLocation> _fallbackIstanbul() async {
     final cities = await api.countries();

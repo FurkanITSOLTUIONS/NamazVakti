@@ -24,6 +24,11 @@
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<key>WKAppBundleIdentifier</key>
+			<string>com.furkan.namazVakti</string>
+		</dict>
 	</dict>
 </dict>
 </plist>

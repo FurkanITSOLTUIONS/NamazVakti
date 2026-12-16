@@ -61,9 +61,10 @@ class PrayerNotifier {
       enableVibration: vibration,
       sound: adhan ? const RawResourceAndroidNotificationSound('adhan') : null,
     ),
-    iOS: const DarwinNotificationDetails(
+    iOS: DarwinNotificationDetails(
       presentSound: true,
       presentAlert: true,
+      sound: adhan ? 'adhan.caf' : null,
     ),
   );
 
