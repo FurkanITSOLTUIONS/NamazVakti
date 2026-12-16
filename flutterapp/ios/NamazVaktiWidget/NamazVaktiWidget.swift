@@ -208,6 +208,6 @@ struct NamazVaktiWidget: Widget {
     }
     .configurationDisplayName("Namaz Vakitleri")
     .description("Sonraki namaz vakti ve günün vakitleri.")
-    .supportedFamilies([.systemSmall, .systemMedium])
+    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
   }
 }
