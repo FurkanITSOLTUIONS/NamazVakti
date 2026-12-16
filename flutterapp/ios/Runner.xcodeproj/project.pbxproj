@@ -10,15 +10,19 @@
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
-		54D04348BEBA756617E1B541 /* adhan.caf in Resources */ = {isa = PBXBuildFile; fileRef = 1F874FB4A768BDC6FF939ABE /* adhan.caf */; };
+		3E1A45C3A4AB62391C1B5CFE /* nasip_ikindi.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4A394E529DF563265193D75A /* nasip_ikindi.caf */; };
 		5E0D4EDC81A138FF7CA857E0 /* NamazVaktiWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 4565455CA4FF241E3D3E6183 /* NamazVaktiWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
+		7B184C6B9FD14768805F6125 /* nasip_sabah.caf in Resources */ = {isa = PBXBuildFile; fileRef = A0994CCD8EE1AFBAB63BE6B5 /* nasip_sabah.caf */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		9BCC490F9E9C59A855E4DE93 /* NamazVaktiWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E77439D9E92DC60D7BDB971 /* NamazVaktiWidget.swift */; };
+		B99B4A03924ADE552C00866A /* nasip_yatsi.caf in Resources */ = {isa = PBXBuildFile; fileRef = FEF14E3C875553290D5AB460 /* nasip_yatsi.caf */; };
+		DD5A4EB7BB25AAB50B727C1A /* nasip_aksam.caf in Resources */ = {isa = PBXBuildFile; fileRef = C0E74D62892EC2B9A257EF68 /* nasip_aksam.caf */; };
+		EF2E4DC283ADE002E1E31B81 /* nasip_ogle.caf in Resources */ = {isa = PBXBuildFile; fileRef = AE6D44C9B04B881C3EFE0077 /* nasip_ogle.caf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,13 +69,13 @@
 /* Begin PBXFileReference section */
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
-		1F874FB4A768BDC6FF939ABE /* adhan.caf */ = {isa = PBXFileReference; lastKnownFileType = audio.caf; path = adhan.caf; sourceTree = "<group>"; };
 		2E77439D9E92DC60D7BDB971 /* NamazVaktiWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NamazVaktiWidget.swift; sourceTree = "<group>"; };
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
 		42084C85BBDF79A0A261C4D8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4565455CA4FF241E3D3E6183 /* NamazVaktiWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NamazVaktiWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4A394E529DF563265193D75A /* nasip_ikindi.caf */ = {isa = PBXFileReference; lastKnownFileType = audio.caf; path = nasip_ikindi.caf; sourceTree = "<group>"; };
 		74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Runner-Bridging-Header.h"; sourceTree = "<group>"; };
 		74858FAE1ED2DC5600515810 /* AppDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -84,8 +88,12 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A0994CCD8EE1AFBAB63BE6B5 /* nasip_sabah.caf */ = {isa = PBXFileReference; lastKnownFileType = audio.caf; path = nasip_sabah.caf; sourceTree = "<group>"; };
 		A30044D0BF50A6B98C2A4564 /* NamazVaktiWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NamazVaktiWidget.entitlements; sourceTree = "<group>"; };
+		AE6D44C9B04B881C3EFE0077 /* nasip_ogle.caf */ = {isa = PBXFileReference; lastKnownFileType = audio.caf; path = nasip_ogle.caf; sourceTree = "<group>"; };
+		C0E74D62892EC2B9A257EF68 /* nasip_aksam.caf */ = {isa = PBXFileReference; lastKnownFileType = audio.caf; path = nasip_aksam.caf; sourceTree = "<group>"; };
 		FA4F4B0BB59F244C07F280A1 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
+		FEF14E3C875553290D5AB460 /* nasip_yatsi.caf */ = {isa = PBXFileReference; lastKnownFileType = audio.caf; path = nasip_yatsi.caf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -161,7 +169,11 @@
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				FA4F4B0BB59F244C07F280A1 /* Runner.entitlements */,
-				1F874FB4A768BDC6FF939ABE /* adhan.caf */,
+				A0994CCD8EE1AFBAB63BE6B5 /* nasip_sabah.caf */,
+				AE6D44C9B04B881C3EFE0077 /* nasip_ogle.caf */,
+				4A394E529DF563265193D75A /* nasip_ikindi.caf */,
+				C0E74D62892EC2B9A257EF68 /* nasip_aksam.caf */,
+				FEF14E3C875553290D5AB460 /* nasip_yatsi.caf */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -298,7 +310,11 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
-				54D04348BEBA756617E1B541 /* adhan.caf in Resources */,
+				7B184C6B9FD14768805F6125 /* nasip_sabah.caf in Resources */,
+				EF2E4DC283ADE002E1E31B81 /* nasip_ogle.caf in Resources */,
+				3E1A45C3A4AB62391C1B5CFE /* nasip_ikindi.caf in Resources */,
+				DD5A4EB7BB25AAB50B727C1A /* nasip_aksam.caf in Resources */,
+				B99B4A03924ADE552C00866A /* nasip_yatsi.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

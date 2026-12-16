@@ -9,7 +9,7 @@ import 'package:namaz_vakti/data/prayer_service.dart';
 import 'package:namaz_vakti/core/strings.dart';
 import 'package:namaz_vakti/core/ui.dart';
 
-const _appVersion = '1.0.0';
+const _appVersion = '2.0.0';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -357,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       t('testNotification'),
       '${t(prayer)} · ${t('testNotificationDesc')}',
       vibration: appStore.vibration,
-      adhan: appStore.adhanFor(prayer) != 'default',
+      prayerKey: appStore.adhanFor(prayer) != 'default' ? prayer : null,
     );
   }
 

@@ -10,8 +10,14 @@ import 'package:namaz_vakti/core/strings.dart';
 class PrayerNotifier {
   static final _plugin = FlutterLocalNotificationsPlugin();
   static const _channelDefault = 'prayer_times';
-  static const _channelAdhan = 'prayer_times_adhan';
   static const _maxDays = 7;
+  static const _soundByPrayer = {
+    'fajr': 'nasip_sabah',
+    'dhuhr': 'nasip_ogle',
+    'asr': 'nasip_ikindi',
+    'maghrib': 'nasip_aksam',
+    'isha': 'nasip_yatsi',
+  };
 
   static Future<void> init() async {
     try {
@@ -50,23 +56,28 @@ class PrayerNotifier {
 
   static NotificationDetails _details({
     required bool vibration,
-    bool adhan = false,
-  }) => NotificationDetails(
-    android: AndroidNotificationDetails(
-      adhan ? _channelAdhan : _channelDefault,
-      adhan ? 'Prayer Adhan' : 'Prayer Times',
-      channelDescription: 'Prayer time alerts',
-      importance: Importance.high,
-      priority: Priority.high,
-      enableVibration: vibration,
-      sound: adhan ? const RawResourceAndroidNotificationSound('adhan') : null,
-    ),
-    iOS: DarwinNotificationDetails(
-      presentSound: true,
-      presentAlert: true,
-      sound: adhan ? 'adhan.caf' : null,
-    ),
-  );
+    String? prayerKey,
+  }) {
+    final soundName = prayerKey == null ? null : _soundByPrayer[prayerKey];
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        prayerKey == null ? _channelDefault : 'prayer_$prayerKey',
+        prayerKey == null ? 'Prayer Times' : 'Prayer Adhan',
+        channelDescription: 'Prayer time alerts',
+        importance: Importance.high,
+        priority: Priority.high,
+        enableVibration: vibration,
+        sound: soundName == null
+            ? null
+            : RawResourceAndroidNotificationSound(soundName),
+      ),
+      iOS: DarwinNotificationDetails(
+        presentSound: true,
+        presentAlert: true,
+        sound: soundName == null ? null : '$soundName.caf',
+      ),
+    );
+  }
 
   static Future<void> scheduleDays(
     List<DayTimes> days, {
@@ -109,7 +120,7 @@ class PrayerNotifier {
           scheduledDate: at,
           notificationDetails: _details(
             vibration: vibration,
-            adhan: useAdhan?.call(key) ?? false,
+            prayerKey: (useAdhan?.call(key) ?? false) ? key : null,
           ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         );
@@ -121,13 +132,13 @@ class PrayerNotifier {
     String title,
     String body, {
     bool vibration = true,
-    bool adhan = false,
+    String? prayerKey,
   }) {
     return _plugin.show(
       id: 999,
       title: title,
       body: body,
-      notificationDetails: _details(vibration: vibration, adhan: adhan),
+      notificationDetails: _details(vibration: vibration, prayerKey: prayerKey),
     );
   }
 }
