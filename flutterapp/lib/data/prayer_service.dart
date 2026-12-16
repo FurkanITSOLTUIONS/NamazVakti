@@ -25,12 +25,15 @@ class PrayerService {
   PrayerService(this.store);
   final AppStore store;
   final EzanVaktiApi api = EzanVaktiApi();
-  late final LocationResolver resolver = LocationResolver(api);
+  late final LocationResolver resolver = LocationResolver(
+    api,
+    language: store.lang,
+  );
 
   Future<LoadedPrayers> load() async {
     final saved = store.location;
     ResolvedLocation? loc;
-    var fromGps = false;
+    bool fromGps = false;
 
     if (saved.useGps) {
       try {
@@ -98,17 +101,22 @@ class PrayerService {
     final list = await api.cities(tr.id);
     final ist = list.firstWhere((c) => normalizeName(c.name) == 'ISTANBUL');
     final d = await api.districts(ist.id);
-    final id = LocationResolver.merkezOf(d, ist.name).id;
+    final Place merkez = LocationResolver.merkezOf(d, ist.name);
+    final String istName = placeDisplayName(ist, store.lang);
+    final String merkezName = placeDisplayName(merkez, store.lang);
+    final String label = merkezName == istName
+        ? istName
+        : '$merkezName, $istName';
     return ResolvedLocation(
-      id: id,
-      label: 'Istanbul, Turkiye',
-      city: 'ISTANBUL',
-      country: 'TURKIYE',
+      id: merkez.id,
+      label: label,
+      city: istName,
+      country: placeDisplayName(tr, store.lang),
     );
   }
 
   Future<ResolvedLocation> _resolveFromGps() async {
-    var perm = await Geolocator.checkPermission();
+    LocationPermission perm = await Geolocator.checkPermission();
     if (perm == LocationPermission.denied) {
       perm = await Geolocator.requestPermission();
     }

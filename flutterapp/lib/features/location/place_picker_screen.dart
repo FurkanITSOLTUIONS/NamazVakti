@@ -30,7 +30,10 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
   Future<void> _loadCountries() async {
     await _run(() async {
       final list = await widget.source.countries();
-      list.sort((a, b) => a.name.compareTo(b.name));
+      list.sort(
+        (a, b) =>
+            placeDisplayName(a, lang).compareTo(placeDisplayName(b, lang)),
+      );
       _items = list;
     });
   }
@@ -54,7 +57,10 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
       _country = p;
       await _run(() async {
         final list = await widget.source.cities(p.id);
-        list.sort((a, b) => a.name.compareTo(b.name));
+        list.sort(
+          (a, b) =>
+              placeDisplayName(a, lang).compareTo(placeDisplayName(b, lang)),
+        );
         _items = list;
         _level = 1;
       });
@@ -66,27 +72,33 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
           _finish(
             ResolvedLocation(
               id: p.id,
-              label: titleCase(p.name),
-              city: titleCase(p.name),
-              country: _country?.name ?? '',
+              label: placeDisplayName(p, lang),
+              city: placeDisplayName(p, lang),
+              country: _country == null
+                  ? ''
+                  : placeDisplayName(_country!, lang),
             ),
           );
           return;
         }
-        list.sort((a, b) => a.name.compareTo(b.name));
+        list.sort(
+          (a, b) =>
+              placeDisplayName(a, lang).compareTo(placeDisplayName(b, lang)),
+        );
         _items = list;
         _level = 2;
       });
     } else {
       final prov = _province!;
+      final String shown = placeDisplayName(p, lang);
+      final String provName = placeDisplayName(prov, lang);
+      final String label = shown == provName ? shown : '$shown, $provName';
       _finish(
         ResolvedLocation(
           id: p.id,
-          label: p.name == prov.name
-              ? titleCase(p.name)
-              : '${titleCase(p.name)}, ${titleCase(prov.name)}',
-          city: titleCase(prov.name),
-          country: _country?.name ?? '',
+          label: label,
+          city: provName,
+          country: _country == null ? '' : placeDisplayName(_country!, lang),
         ),
       );
     }
@@ -111,11 +123,13 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
   @override
   Widget build(BuildContext context) {
     final title = [t('pickCountry'), t('pickCity'), t('pickDistrict')][_level];
+    final String q = normalizeName(_query);
     final filtered = _items
         .where(
           (p) =>
               _query.isEmpty ||
-              normalizeName(p.name).contains(normalizeName(_query)),
+              normalizeName(p.name).contains(q) ||
+              normalizeName(p.nameEn).contains(q),
         )
         .toList();
     return PopScope(
@@ -177,7 +191,7 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
                     final p = filtered[i];
                     return ListTile(
                       title: Text(
-                        titleCase(p.name),
+                        placeDisplayName(p, lang),
                         style: const TextStyle(color: Colors.white),
                       ),
                       trailing: const Icon(Icons.chevron_right, color: gold),

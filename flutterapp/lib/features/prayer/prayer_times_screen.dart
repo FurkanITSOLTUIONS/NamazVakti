@@ -666,7 +666,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen>
       add('fajr', tomorrow.imsak, base.add(const Duration(days: 1)));
     }
 
-    for (var i = 0; i < seq.length; i++) {
+    for (int i = 0; i < seq.length; i++) {
       final item = seq[i];
       if (!item.$3.isAfter(now)) continue;
       DateTime prevAt;

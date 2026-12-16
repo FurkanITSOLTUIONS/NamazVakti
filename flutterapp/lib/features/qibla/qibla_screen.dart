@@ -49,7 +49,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
   Future<void> _init() async {
     setState(() => _status = t('gettingLocation'));
     try {
-      var perm = await Geolocator.checkPermission();
+      LocationPermission perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) {
         perm = await Geolocator.requestPermission();
       }
@@ -246,7 +246,7 @@ class _DialPainter extends CustomPainter {
         ..strokeWidth = 4,
     );
 
-    for (var deg = 0; deg < 360; deg += 5) {
+    for (int deg = 0; deg < 360; deg += 5) {
       final a = deg * math.pi / 180;
       final major = deg % 30 == 0;
       final dir = Offset(math.sin(a), -math.cos(a));

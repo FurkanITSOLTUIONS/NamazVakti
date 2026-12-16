@@ -55,8 +55,8 @@ class _PatternPainter extends CustomPainter {
       ..strokeWidth = 1;
     final dot = Paint()..color = Colors.white.withValues(alpha: 0.05);
     const step = 60.0;
-    for (var x = 0.0; x <= size.width + step; x += step) {
-      for (var y = 0.0; y <= size.height + step; y += step) {
+    for (double x = 0.0; x <= size.width + step; x += step) {
+      for (double y = 0.0; y <= size.height + step; y += step) {
         final path = Path()
           ..moveTo(x + step / 2, y)
           ..lineTo(x + step, y + step / 2)

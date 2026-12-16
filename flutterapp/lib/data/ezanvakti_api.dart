@@ -61,7 +61,7 @@ class EzanVaktiApi implements PlaceSource {
 
   Future<List<Map<String, dynamic>>> _getList(String path) async {
     const maxAttempts = 4;
-    for (var attempt = 0; attempt < maxAttempts; attempt++) {
+    for (int attempt = 0; attempt < maxAttempts; attempt++) {
       final res = await _client
           .get(Uri.parse('$_base/$path'), headers: _headers)
           .timeout(const Duration(seconds: 30));

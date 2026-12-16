@@ -14,8 +14,8 @@ class HijriDate {
 }
 
 HijriDate toHijri(DateTime g) {
-  var y = g.year;
-  var m = g.month;
+  int y = g.year;
+  int m = g.month;
   final d = g.day;
   if (m <= 2) {
     y -= 1;
@@ -30,7 +30,7 @@ HijriDate toHijri(DateTime g) {
       b -
       1524;
 
-  var l = jd - 1948440 + 10632;
+  int l = jd - 1948440 + 10632;
   final n = ((l - 1) / 10631).floor();
   l = l - 10631 * n + 354;
   final j =
@@ -65,7 +65,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     final events = islamicEventsFor(lang);
     final out = <_Upcoming>[];
     for (final e in events) {
-      for (var i = 0; i <= 400; i++) {
+      for (int i = 0; i <= 400; i++) {
         final g = start.add(Duration(days: i));
         final h = toHijri(g);
         if (h.month == e.month && h.day == e.day) {

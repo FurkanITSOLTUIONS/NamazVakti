@@ -86,7 +86,7 @@ class PrayerNotifier {
   }) async {
     await cancelAll();
     final now = tz.TZDateTime.now(tz.local);
-    var id = 1000;
+    int id = 1000;
     for (final d in days.take(_maxDays)) {
       final parts = d.miladi.split('.');
       if (parts.length != 3) continue;

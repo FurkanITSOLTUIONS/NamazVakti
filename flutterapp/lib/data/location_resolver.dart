@@ -45,7 +45,10 @@ String normalizeName(String input) {
   for (final ch in input.trim().split('')) {
     buf.write(map[ch] ?? ch);
   }
-  var s = buf.toString().toUpperCase().replaceAll(RegExp(r'[^A-Z0-9 ]'), ' ');
+  String s = buf.toString().toUpperCase().replaceAll(
+    RegExp(r'[^A-Z0-9 ]'),
+    ' ',
+  );
   s = s.replaceAll(RegExp(r'\s+'), ' ').trim();
   for (final suffix in const [
     ' PROVINCE',
@@ -112,9 +115,17 @@ String titleCase(String s) => s
     })
     .join(' ');
 
+String placeDisplayName(Place p, String language) {
+  final String raw = language == 'tr'
+      ? p.name
+      : (p.nameEn.isNotEmpty ? p.nameEn : p.name);
+  return titleCase(raw);
+}
+
 class LocationResolver {
   final PlaceSource source;
-  LocationResolver(this.source);
+  final String language;
+  LocationResolver(this.source, {this.language = 'tr'});
 
   Future<ResolvedLocation> resolve({
     required String countryCode,
@@ -143,19 +154,19 @@ class LocationResolver {
     if (city != null) {
       final dists = await _safeDistricts(city.id);
       if (dists.isEmpty) {
-        return _result(city.id, city.name, city.name, country.name);
+        return _result(city, city, country);
       }
       for (final d in cleanDistricts) {
         final m = matchPlace(d, dists);
-        if (m != null) return _result(m.id, m.name, city.name, country.name);
+        if (m != null) return _result(m, city, country);
       }
       final merkez = merkezOf(dists, city.name);
-      return _result(merkez.id, merkez.name, city.name, country.name);
+      return _result(merkez, city, country);
     }
 
     if (cleanDistricts.isNotEmpty) {
       const batch = 5;
-      for (var i = 0; i < cities.length; i += batch) {
+      for (int i = 0; i < cities.length; i += batch) {
         final chunk = cities.sublist(i, (i + batch).clamp(0, cities.length));
         final results = await Future.wait(
           chunk.map((c) async => (c, await _safeDistricts(c.id))),
@@ -163,7 +174,7 @@ class LocationResolver {
         for (final d in cleanDistricts) {
           for (final (c, dists) in results) {
             final m = matchPlace(d, dists);
-            if (m != null) return _result(m.id, m.name, c.name, country.name);
+            if (m != null) return _result(m, c, country);
           }
         }
       }
@@ -185,16 +196,16 @@ class LocationResolver {
     return districts.first;
   }
 
-  ResolvedLocation _result(
-    String id,
-    String name,
-    String province,
-    String country,
-  ) {
-    final shown = titleCase(name);
-    final prov = titleCase(province);
-    final label = shown == prov ? shown : '$shown, $prov';
-    return ResolvedLocation(id: id, label: label, city: prov, country: country);
+  ResolvedLocation _result(Place district, Place city, Place country) {
+    final String shown = placeDisplayName(district, language);
+    final String prov = placeDisplayName(city, language);
+    final String label = shown == prov ? shown : '$shown, $prov';
+    return ResolvedLocation(
+      id: district.id,
+      label: label,
+      city: prov,
+      country: placeDisplayName(country, language),
+    );
   }
 
   Future<List<Place>> _safeDistricts(String cityId) async {
