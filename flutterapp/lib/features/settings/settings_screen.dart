@@ -9,7 +9,7 @@ import 'package:namaz_vakti/data/prayer_service.dart';
 import 'package:namaz_vakti/core/strings.dart';
 import 'package:namaz_vakti/core/ui.dart';
 
-const _appVersion = '2.0.0';
+const _appVersion = '2.0.1';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -123,6 +123,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 title: t('testNotification'),
                 subtitle: t('testNotificationDesc'),
                 onTap: _testNotification,
+              ),
+            ]),
+
+            SectionHeader(t('widgets')),
+            _card([
+              _NavRow(
+                icon: Icons.widgets_outlined,
+                title: t('addWidget'),
+                onTap: _showWidgetHelp,
               ),
             ]),
 
@@ -338,6 +347,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _showWidgetHelp() async {
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(t('widgets')),
+        content: Text(t('widgetHelp')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(t('close')),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _testNotification() async {
     final prayer = await showDialog<String>(
       context: context,
@@ -347,7 +372,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           for (final p in _prayers)
             SimpleDialogOption(
               onPressed: () => Navigator.pop(ctx, p),
-              child: Text(t(p)),
+              child: Text(
+                t('testNotificationFor').replaceAll('{prayer}', t(p)),
+              ),
             ),
         ],
       ),
